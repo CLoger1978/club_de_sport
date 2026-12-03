@@ -20,6 +20,7 @@ return [
         '/m2/l' => [[['_route' => 'app_m2_l_index', '_controller' => 'App\\Controller\\M2LController::index'], null, ['GET' => 0], null, false, false, null]],
         '/m2/l/new' => [[['_route' => 'app_m2_l_new', '_controller' => 'App\\Controller\\M2LController::new'], null, ['GET' => 0, 'POST' => 1], null, false, false, null]],
         '/' => [[['_route' => 'app_main', '_controller' => 'App\\Controller\\MainController::index'], null, null, null, false, false, null]],
+        '/profil' => [[['_route' => 'app_profil', '_controller' => 'App\\Controller\\MainController::profil'], null, null, null, false, false, null]],
         '/objectif' => [[['_route' => 'app_objectif_index', '_controller' => 'App\\Controller\\ObjectifController::index'], null, ['GET' => 0], null, false, false, null]],
         '/objectif/new' => [[['_route' => 'app_objectif_new', '_controller' => 'App\\Controller\\ObjectifController::new'], null, ['GET' => 0, 'POST' => 1], null, false, false, null]],
         '/performance' => [[['_route' => 'app_performance', '_controller' => 'App\\Controller\\PerformanceController::index'], null, ['GET' => 0], null, false, false, null]],

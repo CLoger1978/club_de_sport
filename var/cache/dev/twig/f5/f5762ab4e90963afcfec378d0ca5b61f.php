@@ -78,7 +78,7 @@ class __TwigTemplate_550858045c64cf3df55005f6698f2c56 extends Template
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f = $this->extensions["Symfony\\Bridge\\Twig\\Extension\\ProfilerExtension"];
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f->enter($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof = new \Twig\Profiler\Profile($this->getTemplateName(), "block", "title"));
 
-        yield "Hello MainController!";
+        yield "Accueil - M2L Sport";
         
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f->leave($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof);
 
@@ -102,23 +102,89 @@ class __TwigTemplate_550858045c64cf3df55005f6698f2c56 extends Template
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f->enter($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof = new \Twig\Profiler\Profile($this->getTemplateName(), "block", "body"));
 
         // line 6
-        yield "<style>
-    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
-    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
-</style>
+        yield "    <section class=\"hero-panel p-4 p-md-5 mb-4\">
+        <div class=\"row align-items-center\">
+            <div class=\"col-lg-8\">
+                ";
+        // line 9
+        if ((($tmp = CoreExtension::getAttribute($this->env, $this->source, (isset($context["app"]) || array_key_exists("app", $context) ? $context["app"] : (function () { throw new RuntimeError('Variable "app" does not exist.', 9, $this->source); })()), "user", [], "any", false, false, false, 9)) && $tmp instanceof Markup ? (string) $tmp : $tmp)) {
+            // line 10
+            yield "                    <p class=\"text-uppercase small opacity-75 mb-2\">Tableau de bord</p>
+                    <h1 class=\"fw-bold mb-3\">Bienvenue, ";
+            // line 11
+            yield (string) $this->escaper->escape(CoreExtension::getAttribute($this->env, $this->source, CoreExtension::getAttribute($this->env, $this->source, (isset($context["app"]) || array_key_exists("app", $context) ? $context["app"] : (function () { throw new RuntimeError('Variable "app" does not exist.', 11, $this->source); })()), "user", [], "any", false, false, false, 11), "prenom", [], "any", false, false, false, 11), "html", null, true);
+            yield " !</h1>
+                    <p class=\"lead mb-4 opacity-75\">Suivez vos objectifs, vos compétences et votre progression en compétition.</p>
+                ";
+        } else {
+            // line 14
+            yield "                    <p class=\"text-uppercase small opacity-75 mb-2\">Maison des Ligues</p>
+                    <h1 class=\"fw-bold mb-3\">Gestion du suivi sportif</h1>
+                    <p class=\"lead mb-4 opacity-75\">Un espace unique pour les sportifs, animateurs et administrateurs.</p>
+                ";
+        }
+        // line 18
+        yield "            </div>
+            <div class=\"col-lg-4 text-lg-end\">
+                ";
+        // line 20
+        if ((($tmp = CoreExtension::getAttribute($this->env, $this->source, (isset($context["app"]) || array_key_exists("app", $context) ? $context["app"] : (function () { throw new RuntimeError('Variable "app" does not exist.', 20, $this->source); })()), "user", [], "any", false, false, false, 20)) && $tmp instanceof Markup ? (string) $tmp : $tmp)) {
+            // line 21
+            yield "                    <a class=\"btn btn-light me-2\" href=\"";
+            yield (string) $this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_performance");
+            yield "\">Voir ma performance</a>
+                    <a class=\"btn btn-outline-light\" href=\"";
+            // line 22
+            yield (string) $this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_profil");
+            yield "\">Mon profil</a>
+                ";
+        } else {
+            // line 24
+            yield "                    <a class=\"btn btn-light btn-lg\" href=\"";
+            yield (string) $this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_login");
+            yield "\">Se connecter</a>
+                ";
+        }
+        // line 26
+        yield "            </div>
+        </div>
+    </section>
 
-<div class=\"example-wrapper\">
-    <h1>Hello ";
-        // line 12
-        yield (string) $this->escaper->escape((isset($context["controller_name"]) || array_key_exists("controller_name", $context) ? $context["controller_name"] : (function () { throw new RuntimeError('Variable "controller_name" does not exist.', 12, $this->source); })()), "html", null, true);
-        yield "! ✅</h1>
-
-    This friendly message is coming from:
-    <ul>
-        <li>Your controller at <code>C:/Users/BLEURVACQ/M2L/src/Controller/MainController.php</code></li>
-        <li>Your template at <code>C:/Users/BLEURVACQ/M2L/templates/main/index.html.twig</code></li>
-    </ul>
-</div>
+    <div class=\"row g-4\">
+        <div class=\"col-md-4\">
+            <a class=\"card m2l-card h-100 text-decoration-none text-dark\" href=\"";
+        // line 32
+        yield (string) $this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_objectif_index");
+        yield "\">
+                <div class=\"card-body p-4\">
+                    <h2 class=\"h5\">Objectifs</h2>
+                    <p class=\"text-muted mb-0\">Consulter et gérer les objectifs sportifs.</p>
+                </div>
+            </a>
+        </div>
+        <div class=\"col-md-4\">
+            <a class=\"card m2l-card h-100 text-decoration-none text-dark\" href=\"";
+        // line 40
+        yield (string) $this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_performance");
+        yield "\">
+                <div class=\"card-body p-4\">
+                    <h2 class=\"h5\">Performances</h2>
+                    <p class=\"text-muted mb-0\">Suivre les progrès et les participations.</p>
+                </div>
+            </a>
+        </div>
+        <div class=\"col-md-4\">
+            <a class=\"card m2l-card h-100 text-decoration-none text-dark\" href=\"";
+        // line 48
+        yield (string) (((($tmp = CoreExtension::getAttribute($this->env, $this->source, (isset($context["app"]) || array_key_exists("app", $context) ? $context["app"] : (function () { throw new RuntimeError('Variable "app" does not exist.', 48, $this->source); })()), "user", [], "any", false, false, false, 48)) && $tmp instanceof Markup ? (string) $tmp : $tmp)) ? ($this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_profil")) : ($this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_login")));
+        yield "\">
+                <div class=\"card-body p-4\">
+                    <h2 class=\"h5\">Profil utilisateur</h2>
+                    <p class=\"text-muted mb-0\">Accéder aux informations personnelles.</p>
+                </div>
+            </a>
+        </div>
+    </div>
 ";
         
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f->leave($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof);
@@ -158,30 +224,66 @@ class __TwigTemplate_550858045c64cf3df55005f6698f2c56 extends Template
      */
     public function getDebugInfo(): array
     {
-        return array (  113 => 12,  105 => 6,  92 => 5,  69 => 3,  46 => 1,);
+        return array (  179 => 48,  168 => 40,  157 => 32,  149 => 26,  143 => 24,  138 => 22,  133 => 21,  131 => 20,  127 => 18,  121 => 14,  115 => 11,  112 => 10,  110 => 9,  105 => 6,  92 => 5,  69 => 3,  46 => 1,);
     }
 
     public function getSourceContext(): Source
     {
         return new Source("{% extends \x27base.html.twig\x27 %}
 
-{% block title %}Hello MainController!{% endblock %}
+{% block title %}Accueil - M2L Sport{% endblock %}
 
 {% block body %}
-<style>
-    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
-    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
-</style>
+    <section class=\"hero-panel p-4 p-md-5 mb-4\">
+        <div class=\"row align-items-center\">
+            <div class=\"col-lg-8\">
+                {% if app.user %}
+                    <p class=\"text-uppercase small opacity-75 mb-2\">Tableau de bord</p>
+                    <h1 class=\"fw-bold mb-3\">Bienvenue, {{ app.user.prenom }} !</h1>
+                    <p class=\"lead mb-4 opacity-75\">Suivez vos objectifs, vos compétences et votre progression en compétition.</p>
+                {% else %}
+                    <p class=\"text-uppercase small opacity-75 mb-2\">Maison des Ligues</p>
+                    <h1 class=\"fw-bold mb-3\">Gestion du suivi sportif</h1>
+                    <p class=\"lead mb-4 opacity-75\">Un espace unique pour les sportifs, animateurs et administrateurs.</p>
+                {% endif %}
+            </div>
+            <div class=\"col-lg-4 text-lg-end\">
+                {% if app.user %}
+                    <a class=\"btn btn-light me-2\" href=\"{{ path(\x27app_performance\x27) }}\">Voir ma performance</a>
+                    <a class=\"btn btn-outline-light\" href=\"{{ path(\x27app_profil\x27) }}\">Mon profil</a>
+                {% else %}
+                    <a class=\"btn btn-light btn-lg\" href=\"{{ path(\x27app_login\x27) }}\">Se connecter</a>
+                {% endif %}
+            </div>
+        </div>
+    </section>
 
-<div class=\"example-wrapper\">
-    <h1>Hello {{ controller_name }}! ✅</h1>
-
-    This friendly message is coming from:
-    <ul>
-        <li>Your controller at <code>C:/Users/BLEURVACQ/M2L/src/Controller/MainController.php</code></li>
-        <li>Your template at <code>C:/Users/BLEURVACQ/M2L/templates/main/index.html.twig</code></li>
-    </ul>
-</div>
+    <div class=\"row g-4\">
+        <div class=\"col-md-4\">
+            <a class=\"card m2l-card h-100 text-decoration-none text-dark\" href=\"{{ path(\x27app_objectif_index\x27) }}\">
+                <div class=\"card-body p-4\">
+                    <h2 class=\"h5\">Objectifs</h2>
+                    <p class=\"text-muted mb-0\">Consulter et gérer les objectifs sportifs.</p>
+                </div>
+            </a>
+        </div>
+        <div class=\"col-md-4\">
+            <a class=\"card m2l-card h-100 text-decoration-none text-dark\" href=\"{{ path(\x27app_performance\x27) }}\">
+                <div class=\"card-body p-4\">
+                    <h2 class=\"h5\">Performances</h2>
+                    <p class=\"text-muted mb-0\">Suivre les progrès et les participations.</p>
+                </div>
+            </a>
+        </div>
+        <div class=\"col-md-4\">
+            <a class=\"card m2l-card h-100 text-decoration-none text-dark\" href=\"{{ app.user ? path(\x27app_profil\x27) : path(\x27app_login\x27) }}\">
+                <div class=\"card-body p-4\">
+                    <h2 class=\"h5\">Profil utilisateur</h2>
+                    <p class=\"text-muted mb-0\">Accéder aux informations personnelles.</p>
+                </div>
+            </a>
+        </div>
+    </div>
 {% endblock %}
 ", "main/index.html.twig", "C:\\Users\\BLEURVACQ\\M2L\\templates\\main\\index.html.twig");
     }

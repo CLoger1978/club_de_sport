@@ -93,7 +93,7 @@ class __TwigTemplate_84dc35e3a0fbdd83aedc7a5be10223c8 extends Template
         // line 26
         yield "    </head>
     <body class=\"bg-light\">
-        <nav class=\"navbar navbar-expand-lg navbar-dark bg-primary mb-4\">
+        <nav class=\"navbar navbar-expand-lg navbar-dark m2l-navbar mb-4\">
             <div class=\"container\">
                 <a class=\"navbar-brand fw-bold\" href=\"";
         // line 30
@@ -116,36 +116,49 @@ class __TwigTemplate_84dc35e3a0fbdd83aedc7a5be10223c8 extends Template
         yield (string) $this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_performance");
         yield "\">Performance</a>
                         </li>
-                    </ul>
+                        ";
+        // line 42
+        if ((($tmp = CoreExtension::getAttribute($this->env, $this->source, (isset($context["app"]) || array_key_exists("app", $context) ? $context["app"] : (function () { throw new RuntimeError('Variable "app" does not exist.', 42, $this->source); })()), "user", [], "any", false, false, false, 42)) && $tmp instanceof Markup ? (string) $tmp : $tmp)) {
+            // line 43
+            yield "                            <li class=\"nav-item\">
+                                <a class=\"nav-link\" href=\"";
+            // line 44
+            yield (string) $this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_profil");
+            yield "\">Profil</a>
+                            </li>
+                        ";
+        }
+        // line 47
+        yield "                    </ul>
                     <ul class=\"navbar-nav\">
                         ";
-        // line 44
-        if ((($tmp = CoreExtension::getAttribute($this->env, $this->source, (isset($context["app"]) || array_key_exists("app", $context) ? $context["app"] : (function () { throw new RuntimeError('Variable "app" does not exist.', 44, $this->source); })()), "user", [], "any", false, false, false, 44)) && $tmp instanceof Markup ? (string) $tmp : $tmp)) {
-            // line 45
+        // line 49
+        if ((($tmp = CoreExtension::getAttribute($this->env, $this->source, (isset($context["app"]) || array_key_exists("app", $context) ? $context["app"] : (function () { throw new RuntimeError('Variable "app" does not exist.', 49, $this->source); })()), "user", [], "any", false, false, false, 49)) && $tmp instanceof Markup ? (string) $tmp : $tmp)) {
+            // line 50
             yield "                            <li class=\"nav-item\">
                                 <span class=\"nav-link disabled text-white-50\">";
-            // line 46
-            yield (string) $this->escaper->escape(CoreExtension::getAttribute($this->env, $this->source, CoreExtension::getAttribute($this->env, $this->source, (isset($context["app"]) || array_key_exists("app", $context) ? $context["app"] : (function () { throw new RuntimeError('Variable "app" does not exist.', 46, $this->source); })()), "user", [], "any", false, false, false, 46), "email", [], "any", false, false, false, 46), "html", null, true);
+            // line 51
+            yield (string) $this->escaper->escape(CoreExtension::getAttribute($this->env, $this->source, CoreExtension::getAttribute($this->env, $this->source, (isset($context["app"]) || array_key_exists("app", $context) ? $context["app"] : (function () { throw new RuntimeError('Variable "app" does not exist.', 51, $this->source); })()), "user", [], "any", false, false, false, 51), "email", [], "any", false, false, false, 51), "html", null, true);
             yield "</span>
                             </li>
                             <li class=\"nav-item\">
                                 <a class=\"btn btn-outline-light btn-sm ms-2 mt-1\" href=\"";
-            // line 49
+            // line 54
             yield (string) $this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_logout");
             yield "\">Déconnexion</a>
                             </li>
                         ";
         } else {
-            // line 52
+            // line 57
             yield "                            <li class=\"nav-item\">
                                 <a class=\"btn btn-light btn-sm\" href=\"";
-            // line 53
+            // line 58
             yield (string) $this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_login");
             yield "\">Connexion</a>
                             </li>
                         ";
         }
-        // line 56
+        // line 61
         yield "                    </ul>
                 </div>
             </div>
@@ -153,9 +166,9 @@ class __TwigTemplate_84dc35e3a0fbdd83aedc7a5be10223c8 extends Template
 
         <main class=\"container\">
             ";
-        // line 62
+        // line 67
         yield from $this->unwrap()->yieldBlock('body', $context, $blocks);
-        // line 63
+        // line 68
         yield "        </main>
     </body>
 </html>";
@@ -270,7 +283,7 @@ class __TwigTemplate_84dc35e3a0fbdd83aedc7a5be10223c8 extends Template
         return; yield;
     }
 
-    // line 62
+    // line 67
     /**
      * @return iterable<null|scalar|\Stringable>
      */
@@ -321,7 +334,7 @@ class __TwigTemplate_84dc35e3a0fbdd83aedc7a5be10223c8 extends Template
      */
     public function getDebugInfo(): array
     {
-        return array (  274 => 62,  251 => 17,  240 => 18,  238 => 17,  234 => 15,  221 => 14,  208 => 10,  195 => 9,  172 => 5,  159 => 63,  157 => 62,  149 => 56,  143 => 53,  140 => 52,  134 => 49,  128 => 46,  125 => 45,  123 => 44,  116 => 40,  110 => 37,  100 => 30,  94 => 26,  86 => 22,  83 => 21,  81 => 20,  78 => 19,  76 => 14,  73 => 13,  71 => 9,  64 => 5,  58 => 1,);
+        return array (  287 => 67,  264 => 17,  253 => 18,  251 => 17,  247 => 15,  234 => 14,  221 => 10,  208 => 9,  185 => 5,  172 => 68,  170 => 67,  162 => 61,  156 => 58,  153 => 57,  147 => 54,  141 => 51,  138 => 50,  136 => 49,  132 => 47,  126 => 44,  123 => 43,  121 => 42,  116 => 40,  110 => 37,  100 => 30,  94 => 26,  86 => 22,  83 => 21,  81 => 20,  78 => 19,  76 => 14,  73 => 13,  71 => 9,  64 => 5,  58 => 1,);
     }
 
     public function getSourceContext(): Source
@@ -353,7 +366,7 @@ class __TwigTemplate_84dc35e3a0fbdd83aedc7a5be10223c8 extends Template
         {% endif %}
     </head>
     <body class=\"bg-light\">
-        <nav class=\"navbar navbar-expand-lg navbar-dark bg-primary mb-4\">
+        <nav class=\"navbar navbar-expand-lg navbar-dark m2l-navbar mb-4\">
             <div class=\"container\">
                 <a class=\"navbar-brand fw-bold\" href=\"{{ path(\x27app_main\x27) }}\">M2L Sport</a>
                 <button class=\"navbar-toggler\" type=\"button\" data-bs-toggle=\"collapse\" data-bs-target=\"#navbarNav\">
@@ -367,6 +380,11 @@ class __TwigTemplate_84dc35e3a0fbdd83aedc7a5be10223c8 extends Template
                         <li class=\"nav-item\">
                             <a class=\"nav-link\" href=\"{{ path(\x27app_performance\x27) }}\">Performance</a>
                         </li>
+                        {% if app.user %}
+                            <li class=\"nav-item\">
+                                <a class=\"nav-link\" href=\"{{ path(\x27app_profil\x27) }}\">Profil</a>
+                            </li>
+                        {% endif %}
                     </ul>
                     <ul class=\"navbar-nav\">
                         {% if app.user %}
