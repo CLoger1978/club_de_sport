@@ -1,0 +1,4 @@
+<form method="post" action="{{ path('app_admin_team_delete', {id: team.id}) }}" onsubmit="return confirm('Supprimer cette équipe ? Les sportifs ne seront plus assignés à une équipe.');">
+    <input type="hidden" name="_token" value="{{ csrf_token('delete-team-' ~ team.id) }}">
+    <button class="btn btn-danger" type="submit">Supprimer l’équipe</button>
+</form>

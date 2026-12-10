@@ -575,7 +575,7 @@
     </service>
     <service id="argument_resolver.service" class="Symfony\Component\HttpKernel\Controller\ArgumentResolver\ServiceValueResolver">
       <tag name="Symfony\Component\HttpKernel\Controller\ArgumentResolver\ServiceValueResolver" priority="-50">controller.argument_value_resolver</tag>
-      <argument type="service" id=".service_locator.A_Bknt4"/>
+      <argument type="service" id=".service_locator.Xr_djCk"/>
     </service>
     <service id="argument_resolver.default" class="Symfony\Component\HttpKernel\Controller\ArgumentResolver\DefaultValueResolver">
       <tag name="Symfony\Component\HttpKernel\Controller\ArgumentResolver\DefaultValueResolver" priority="-100">controller.argument_value_resolver</tag>
@@ -3748,7 +3748,7 @@
     </service>
     <service id="argument_resolver.not_tagged_controller" class="Symfony\Component\HttpKernel\Controller\ArgumentResolver\NotTaggedControllerValueResolver">
       <tag name="controller.argument_value_resolver" priority="-200"/>
-      <argument type="service" id=".service_locator.A_Bknt4"/>
+      <argument type="service" id=".service_locator.Xr_djCk"/>
     </service>
     <service id="debug.log_processor" class="Symfony\Bridge\Monolog\Processor\DebugProcessor">
       <tag name="kernel.reset" method="reset"/>
@@ -8995,6 +8995,8 @@
         <argument>.service_locator.3BoFVFw.App\Controller\AdminController::newTeam()</argument>
         <argument>.service_locator.mquWgnY</argument>
         <argument>.service_locator.mquWgnY.App\Controller\AdminController::editTeam()</argument>
+        <argument>.service_locator.1tcpXX6</argument>
+        <argument>.service_locator.1tcpXX6.App\Controller\AdminController::deleteTeam()</argument>
         <argument>.service_locator.fBcQ_Ll</argument>
         <argument>.service_locator.fBcQ_Ll.App\Controller\CompetitionController::index()</argument>
         <argument>.service_locator.3BoFVFw.App\Controller\CompetitionController::new()</argument>
@@ -9029,7 +9031,7 @@
         <argument>.service_locator.INhQMpu.App\Controller\PerformanceController::editParticipation()</argument>
         <argument>.service_locator.0MQaTBY</argument>
         <argument>.service_locator.0MQaTBY.App\Controller\SecurityController::login()</argument>
-        <argument>.service_locator.A_Bknt4</argument>
+        <argument>.service_locator.Xr_djCk</argument>
         <argument>.service_locator.DA6YX9k</argument>
         <argument>.service_locator.nqEKT7G</argument>
         <argument>.debug.serializer.normalizer.serializer.denormalizer.unwrapping</argument>
@@ -14027,6 +14029,20 @@
       <argument type="service" id="service_container"/>
       <factory service=".service_locator.mquWgnY" method="withContext"/>
     </service>
+    <service id=".service_locator.1tcpXX6" class="Symfony\Component\DependencyInjection\ServiceLocator">
+      <tag name="container.service_locator"/>
+      <argument type="collection">
+        <argument key="team" type="service_closure" id=".errored..service_locator.1tcpXX6.App\Entity\Team"/>
+        <argument key="userRepository" type="service_closure" id="App\Repository\UserRepository"/>
+        <argument key="entityManager" type="service_closure" id="doctrine.orm.default_entity_manager"/>
+      </argument>
+    </service>
+    <service id=".service_locator.1tcpXX6.App\Controller\AdminController::deleteTeam()" class="Symfony\Component\DependencyInjection\ServiceLocator">
+      <tag name="container.service_locator_context" id="App\Controller\AdminController::deleteTeam()"/>
+      <argument>App\Controller\AdminController::deleteTeam()</argument>
+      <argument type="service" id="service_container"/>
+      <factory service=".service_locator.1tcpXX6" method="withContext"/>
+    </service>
     <service id=".service_locator.fBcQ_Ll" class="Symfony\Component\DependencyInjection\ServiceLocator">
       <tag name="container.service_locator"/>
       <argument type="collection">
@@ -14240,7 +14256,7 @@
       <argument type="service" id="service_container"/>
       <factory service=".service_locator.0MQaTBY" method="withContext"/>
     </service>
-    <service id=".service_locator.A_Bknt4" class="Symfony\Component\DependencyInjection\ServiceLocator">
+    <service id=".service_locator.Xr_djCk" class="Symfony\Component\DependencyInjection\ServiceLocator">
       <tag name="container.service_locator"/>
       <argument type="collection">
         <argument key="kernel::registerContainerConfiguration" type="service_closure" id=".service_locator.1vYpZ1B.kernel::registerContainerConfiguration()"/>
@@ -14252,6 +14268,7 @@
         <argument key="App\Controller\AdminController::teams" type="service_closure" id=".service_locator.wz1k46X.App\Controller\AdminController::teams()"/>
         <argument key="App\Controller\AdminController::newTeam" type="service_closure" id=".service_locator.3BoFVFw.App\Controller\AdminController::newTeam()"/>
         <argument key="App\Controller\AdminController::editTeam" type="service_closure" id=".service_locator.mquWgnY.App\Controller\AdminController::editTeam()"/>
+        <argument key="App\Controller\AdminController::deleteTeam" type="service_closure" id=".service_locator.1tcpXX6.App\Controller\AdminController::deleteTeam()"/>
         <argument key="App\Controller\CompetitionController::index" type="service_closure" id=".service_locator.fBcQ_Ll.App\Controller\CompetitionController::index()"/>
         <argument key="App\Controller\CompetitionController::new" type="service_closure" id=".service_locator.3BoFVFw.App\Controller\CompetitionController::new()"/>
         <argument key="App\Controller\CompetitionController::show" type="service_closure" id=".service_locator.PRUT6XZ.App\Controller\CompetitionController::show()"/>
@@ -14280,6 +14297,7 @@
         <argument key="App\Controller\AdminController:teams" type="service_closure" id=".service_locator.wz1k46X.App\Controller\AdminController::teams()"/>
         <argument key="App\Controller\AdminController:newTeam" type="service_closure" id=".service_locator.3BoFVFw.App\Controller\AdminController::newTeam()"/>
         <argument key="App\Controller\AdminController:editTeam" type="service_closure" id=".service_locator.mquWgnY.App\Controller\AdminController::editTeam()"/>
+        <argument key="App\Controller\AdminController:deleteTeam" type="service_closure" id=".service_locator.1tcpXX6.App\Controller\AdminController::deleteTeam()"/>
         <argument key="App\Controller\CompetitionController:index" type="service_closure" id=".service_locator.fBcQ_Ll.App\Controller\CompetitionController::index()"/>
         <argument key="App\Controller\CompetitionController:new" type="service_closure" id=".service_locator.3BoFVFw.App\Controller\CompetitionController::new()"/>
         <argument key="App\Controller\CompetitionController:show" type="service_closure" id=".service_locator.PRUT6XZ.App\Controller\CompetitionController::show()"/>
@@ -15411,6 +15429,9 @@
     </service>
     <service id=".errored..service_locator.mquWgnY.App\Entity\Team" class="App\Entity\Team">
       <tag name="container.error" message="Cannot autowire service &quot;.service_locator.mquWgnY&quot;: it needs an instance of &quot;App\Entity\Team&quot; but this type has been excluded because it's a Doctrine entity."/>
+    </service>
+    <service id=".errored..service_locator.1tcpXX6.App\Entity\Team" class="App\Entity\Team">
+      <tag name="container.error" message="Cannot autowire service &quot;.service_locator.1tcpXX6&quot;: it needs an instance of &quot;App\Entity\Team&quot; but this type has been excluded because it's a Doctrine entity."/>
     </service>
     <service id=".errored..service_locator.PRUT6XZ.App\Entity\Competition" class="App\Entity\Competition">
       <tag name="container.error" message="Cannot autowire service &quot;.service_locator.PRUT6XZ&quot;: it needs an instance of &quot;App\Entity\Competition&quot; but this type has been excluded because it's a Doctrine entity."/>
@@ -16682,7 +16703,7 @@
     <service id="doctrine.fixtures.provider" alias="doctrine.fixtures.loader"/>
     <service id="container.env_var_processors_locator" alias=".service_locator.ryAvHi4" public="true"/>
     <service id="twig.loader.filesystem" alias="twig.loader.native_filesystem"/>
-    <service id="argument_resolver.controller_locator" alias=".service_locator.A_Bknt4"/>
+    <service id="argument_resolver.controller_locator" alias=".service_locator.Xr_djCk"/>
     <service id="doctrine.id_generator_locator" alias=".service_locator.W55Po6X"/>
     <service id="twig.loader" alias="twig.loader.native_filesystem"/>
     <service id=".Psr\Log\LoggerInterface $request" alias="monolog.logger.request"/>
@@ -16746,6 +16767,7 @@
     <service id=".service_locator.4w_XfLp" alias=".service_locator.wz1k46X"/>
     <service id=".service_locator.UOV1jy9" alias=".service_locator.3BoFVFw"/>
     <service id=".service_locator.ptfRP5E" alias=".service_locator.mquWgnY"/>
+    <service id=".service_locator._E7ZZgv" alias=".service_locator.1tcpXX6"/>
     <service id=".service_locator.l0BM2sa" alias=".service_locator.fBcQ_Ll"/>
     <service id=".service_locator.f9grnpT" alias=".service_locator.PRUT6XZ"/>
     <service id=".service_locator.DDP_tO7" alias=".service_locator.h.s9prK"/>

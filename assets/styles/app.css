@@ -92,6 +92,37 @@ html[data-theme="dark"] .form-control::placeholder {
     color: var(--m2l-muted);
 }
 
+html[data-theme="dark"] .btn:not(.btn-primary):not(.btn-secondary):not(.btn-success):not(.btn-danger):not(.btn-warning):not(.btn-info):not(.btn-light):not(.btn-dark):not(.btn-link):not([class*="btn-outline-"]) {
+    color: #f1f5fb;
+    background-color: #263d5e;
+    border-color: #8399b5;
+}
+
+html[data-theme="dark"] .btn:not(.btn-primary):not(.btn-secondary):not(.btn-success):not(.btn-danger):not(.btn-warning):not(.btn-info):not(.btn-light):not(.btn-dark):not(.btn-link):not([class*="btn-outline-"]):hover {
+    color: #fff;
+    background-color: #355074;
+    border-color: #adc2de;
+}
+
+html[data-theme="dark"] [class*="btn-outline-"]:not(.btn-outline-light) {
+    color: #c3d8f6;
+    border-color: #91a9c8;
+}
+
+html[data-theme="dark"] [class*="btn-outline-"]:not(.btn-outline-light):hover {
+    color: #13233f;
+    background-color: #c3d8f6;
+    border-color: #c3d8f6;
+}
+
+html[data-theme="dark"] .btn-link {
+    color: #a9c8ff;
+}
+
+html[data-theme="dark"] .btn-link:hover {
+    color: #d3e2ff;
+}
+
 .m2l-avatar {
     width: 72px;
     height: 72px;

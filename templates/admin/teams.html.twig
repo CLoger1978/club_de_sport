@@ -8,6 +8,13 @@
         <a class="btn btn-primary" href="{{ path('app_admin_team_new') }}">Créer une équipe</a>
     </div>
 
+    {% for message in app.flashes('success') %}
+        <div class="alert alert-success">{{ message }}</div>
+    {% endfor %}
+    {% for message in app.flashes('error') %}
+        <div class="alert alert-danger">{{ message }}</div>
+    {% endfor %}
+
     <div class="list-group">
         {% for team in teams %}
             <a class="list-group-item list-group-item-action" href="{{ path('app_admin_team_edit', {id: team.id}) }}">{{ team.nom }} <span class="float-end">Modifier</span></a>

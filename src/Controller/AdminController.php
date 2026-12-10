@@ -102,4 +102,29 @@ final class AdminController extends AbstractController
             'form' => $form,
         ]);
     }
+
+    #[Route('/equipe/{id}/supprimer', name: 'app_admin_team_delete', methods: ['POST'], requirements: ['id' => '\d+'])]
+    public function deleteTeam(
+        Request $request,
+        Team $team,
+        UserRepository $userRepository,
+        EntityManagerInterface $entityManager,
+    ): Response {
+        if (!$this->isCsrfTokenValid('delete-team-'.$team->getId(), $request->getPayload()->getString('_token'))) {
+            $this->addFlash('error', 'La demande de suppression de l’équipe n’est pas valide.');
+
+            return $this->redirectToRoute('app_admin_teams', [], Response::HTTP_SEE_OTHER);
+        }
+
+        foreach ($userRepository->findBy(['equipe' => $team]) as $user) {
+            $user->setEquipe(null);
+        }
+
+        $entityManager->remove($team);
+        $entityManager->flush();
+
+        $this->addFlash('success', 'L’équipe a été supprimée. Les sportifs concernés ne sont plus assignés à une équipe.');
+
+        return $this->redirectToRoute('app_admin_teams', [], Response::HTTP_SEE_OTHER);
+    }
 }
