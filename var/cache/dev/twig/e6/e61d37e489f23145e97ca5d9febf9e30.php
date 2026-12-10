@@ -71,32 +71,36 @@ class __TwigTemplate_84dc35e3a0fbdd83aedc7a5be10223c8 extends Template
         yield from $this->unwrap()->yieldBlock('stylesheets', $context, $blocks);
         // line 13
         yield "
-        ";
+        <link rel=\"stylesheet\" href=\"";
         // line 14
+        yield (string) $this->escaper->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("styles/app.css"), "html", null, true);
+        yield "\">
+        ";
+        // line 15
         yield from $this->unwrap()->yieldBlock('javascripts', $context, $blocks);
-        // line 19
+        // line 21
         yield "
         ";
-        // line 20
-        $context["frankenphp_hot_reload"] = CoreExtension::getAttribute($this->env, $this->source, CoreExtension::getAttribute($this->env, $this->source, CoreExtension::getAttribute($this->env, $this->source, (isset($context["app"]) || array_key_exists("app", $context) ? $context["app"] : (function () { throw new RuntimeError('Variable "app" does not exist.', 20, $this->source); })()), "request", [], "any", false, false, false, 20), "server", [], "any", false, false, false, 20), "get", ["FRANKENPHP_HOT_RELOAD"], "method", false, false, false, 20);
-        // line 21
+        // line 22
+        $context["frankenphp_hot_reload"] = CoreExtension::getAttribute($this->env, $this->source, CoreExtension::getAttribute($this->env, $this->source, CoreExtension::getAttribute($this->env, $this->source, (isset($context["app"]) || array_key_exists("app", $context) ? $context["app"] : (function () { throw new RuntimeError('Variable "app" does not exist.', 22, $this->source); })()), "request", [], "any", false, false, false, 22), "server", [], "any", false, false, false, 22), "get", ["FRANKENPHP_HOT_RELOAD"], "method", false, false, false, 22);
+        // line 23
         yield "        ";
-        if ((($tmp = (isset($context["frankenphp_hot_reload"]) || array_key_exists("frankenphp_hot_reload", $context) ? $context["frankenphp_hot_reload"] : (function () { throw new RuntimeError('Variable "frankenphp_hot_reload" does not exist.', 21, $this->source); })())) && $tmp instanceof Markup ? (string) $tmp : $tmp)) {
-            // line 22
+        if ((($tmp = (isset($context["frankenphp_hot_reload"]) || array_key_exists("frankenphp_hot_reload", $context) ? $context["frankenphp_hot_reload"] : (function () { throw new RuntimeError('Variable "frankenphp_hot_reload" does not exist.', 23, $this->source); })())) && $tmp instanceof Markup ? (string) $tmp : $tmp)) {
+            // line 24
             yield "            <meta name=\"frankenphp-hot-reload:url\" content=\"";
-            yield (string) $this->escaper->escape((isset($context["frankenphp_hot_reload"]) || array_key_exists("frankenphp_hot_reload", $context) ? $context["frankenphp_hot_reload"] : (function () { throw new RuntimeError('Variable "frankenphp_hot_reload" does not exist.', 22, $this->source); })()), "html", null, true);
+            yield (string) $this->escaper->escape((isset($context["frankenphp_hot_reload"]) || array_key_exists("frankenphp_hot_reload", $context) ? $context["frankenphp_hot_reload"] : (function () { throw new RuntimeError('Variable "frankenphp_hot_reload" does not exist.', 24, $this->source); })()), "html", null, true);
             yield "\">
             <script src=\"https://cdn.jsdelivr.net/npm/idiomorph\"></script>
             <script src=\"https://cdn.jsdelivr.net/npm/frankenphp-hot-reload/+esm\" type=\"module\"></script>
         ";
         }
-        // line 26
+        // line 28
         yield "    </head>
-    <body class=\"bg-light\">
+    <body>
         <nav class=\"navbar navbar-expand-lg navbar-dark m2l-navbar mb-4\">
             <div class=\"container\">
                 <a class=\"navbar-brand fw-bold\" href=\"";
-        // line 30
+        // line 32
         yield (string) $this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_main");
         yield "\">M2L Sport</a>
                 <button class=\"navbar-toggler\" type=\"button\" data-bs-toggle=\"collapse\" data-bs-target=\"#navbarNav\">
@@ -106,69 +110,70 @@ class __TwigTemplate_84dc35e3a0fbdd83aedc7a5be10223c8 extends Template
                     <ul class=\"navbar-nav me-auto\">
                         <li class=\"nav-item\">
                             <a class=\"nav-link\" href=\"";
-        // line 37
+        // line 39
         yield (string) $this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_objectif_index");
         yield "\">Objectifs</a>
                         </li>
                         <li class=\"nav-item\">
                             <a class=\"nav-link\" href=\"";
-        // line 40
+        // line 42
         yield (string) $this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_performance");
         yield "\">Performance</a>
                         </li>
                         ";
-        // line 42
-        if ((($tmp = CoreExtension::getAttribute($this->env, $this->source, (isset($context["app"]) || array_key_exists("app", $context) ? $context["app"] : (function () { throw new RuntimeError('Variable "app" does not exist.', 42, $this->source); })()), "user", [], "any", false, false, false, 42)) && $tmp instanceof Markup ? (string) $tmp : $tmp)) {
-            // line 43
+        // line 44
+        if ((($tmp = CoreExtension::getAttribute($this->env, $this->source, (isset($context["app"]) || array_key_exists("app", $context) ? $context["app"] : (function () { throw new RuntimeError('Variable "app" does not exist.', 44, $this->source); })()), "user", [], "any", false, false, false, 44)) && $tmp instanceof Markup ? (string) $tmp : $tmp)) {
+            // line 45
             yield "                            <li class=\"nav-item\">
                                 <a class=\"nav-link\" href=\"";
-            // line 44
+            // line 46
             yield (string) $this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_profil");
             yield "\">Profil</a>
                             </li>
                         ";
         }
-        // line 47
+        // line 49
         yield "                    </ul>
                     <ul class=\"navbar-nav\">
                         ";
-        // line 49
-        if ((($tmp = CoreExtension::getAttribute($this->env, $this->source, (isset($context["app"]) || array_key_exists("app", $context) ? $context["app"] : (function () { throw new RuntimeError('Variable "app" does not exist.', 49, $this->source); })()), "user", [], "any", false, false, false, 49)) && $tmp instanceof Markup ? (string) $tmp : $tmp)) {
-            // line 50
+        // line 51
+        if ((($tmp = CoreExtension::getAttribute($this->env, $this->source, (isset($context["app"]) || array_key_exists("app", $context) ? $context["app"] : (function () { throw new RuntimeError('Variable "app" does not exist.', 51, $this->source); })()), "user", [], "any", false, false, false, 51)) && $tmp instanceof Markup ? (string) $tmp : $tmp)) {
+            // line 52
             yield "                            <li class=\"nav-item\">
                                 <span class=\"nav-link disabled text-white-50\">";
-            // line 51
-            yield (string) $this->escaper->escape(CoreExtension::getAttribute($this->env, $this->source, CoreExtension::getAttribute($this->env, $this->source, (isset($context["app"]) || array_key_exists("app", $context) ? $context["app"] : (function () { throw new RuntimeError('Variable "app" does not exist.', 51, $this->source); })()), "user", [], "any", false, false, false, 51), "email", [], "any", false, false, false, 51), "html", null, true);
+            // line 53
+            yield (string) $this->escaper->escape(CoreExtension::getAttribute($this->env, $this->source, CoreExtension::getAttribute($this->env, $this->source, (isset($context["app"]) || array_key_exists("app", $context) ? $context["app"] : (function () { throw new RuntimeError('Variable "app" does not exist.', 53, $this->source); })()), "user", [], "any", false, false, false, 53), "email", [], "any", false, false, false, 53), "html", null, true);
             yield "</span>
                             </li>
                             <li class=\"nav-item\">
                                 <a class=\"btn btn-outline-light btn-sm ms-2 mt-1\" href=\"";
-            // line 54
+            // line 56
             yield (string) $this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_logout");
             yield "\">Déconnexion</a>
                             </li>
                         ";
         } else {
-            // line 57
+            // line 59
             yield "                            <li class=\"nav-item\">
                                 <a class=\"btn btn-light btn-sm\" href=\"";
-            // line 58
+            // line 60
             yield (string) $this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_login");
             yield "\">Connexion</a>
                             </li>
                         ";
         }
-        // line 61
+        // line 63
         yield "                    </ul>
                 </div>
+                <button class=\"btn btn-outline-light btn-sm ms-2 m2l-theme-toggle\" data-theme-toggle type=\"button\" aria-pressed=\"false\">Mode sombre : désactivé</button>
             </div>
         </nav>
 
         <main class=\"container\">
             ";
-        // line 67
+        // line 70
         yield from $this->unwrap()->yieldBlock('body', $context, $blocks);
-        // line 68
+        // line 71
         yield "        </main>
     </body>
 </html>";
@@ -230,7 +235,7 @@ class __TwigTemplate_84dc35e3a0fbdd83aedc7a5be10223c8 extends Template
         return; yield;
     }
 
-    // line 14
+    // line 15
     /**
      * @return iterable<null|scalar|\Stringable>
      */
@@ -243,13 +248,17 @@ class __TwigTemplate_84dc35e3a0fbdd83aedc7a5be10223c8 extends Template
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f = $this->extensions["Symfony\\Bridge\\Twig\\Extension\\ProfilerExtension"];
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f->enter($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof = new \Twig\Profiler\Profile($this->getTemplateName(), "block", "javascripts"));
 
-        // line 15
+        // line 16
         yield "            <!-- Bootstrap 5 JS Bundle -->
+            <script src=\"";
+        // line 17
+        yield (string) $this->escaper->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("theme.js"), "html", null, true);
+        yield "\" defer></script>
             <script src=\"https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js\" integrity=\"sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz\" crossorigin=\"anonymous\" defer></script>
             ";
-        // line 17
+        // line 19
         yield from $this->unwrap()->yieldBlock('importmap', $context, $blocks);
-        // line 18
+        // line 20
         yield "        ";
         
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f->leave($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof);
@@ -260,7 +269,7 @@ class __TwigTemplate_84dc35e3a0fbdd83aedc7a5be10223c8 extends Template
         return; yield;
     }
 
-    // line 17
+    // line 19
     /**
      * @return iterable<null|scalar|\Stringable>
      */
@@ -283,7 +292,7 @@ class __TwigTemplate_84dc35e3a0fbdd83aedc7a5be10223c8 extends Template
         return; yield;
     }
 
-    // line 67
+    // line 70
     /**
      * @return iterable<null|scalar|\Stringable>
      */
@@ -334,7 +343,7 @@ class __TwigTemplate_84dc35e3a0fbdd83aedc7a5be10223c8 extends Template
      */
     public function getDebugInfo(): array
     {
-        return array (  287 => 67,  264 => 17,  253 => 18,  251 => 17,  247 => 15,  234 => 14,  221 => 10,  208 => 9,  185 => 5,  172 => 68,  170 => 67,  162 => 61,  156 => 58,  153 => 57,  147 => 54,  141 => 51,  138 => 50,  136 => 49,  132 => 47,  126 => 44,  123 => 43,  121 => 42,  116 => 40,  110 => 37,  100 => 30,  94 => 26,  86 => 22,  83 => 21,  81 => 20,  78 => 19,  76 => 14,  73 => 13,  71 => 9,  64 => 5,  58 => 1,);
+        return array (  296 => 70,  273 => 19,  262 => 20,  260 => 19,  255 => 17,  252 => 16,  239 => 15,  226 => 10,  213 => 9,  190 => 5,  177 => 71,  175 => 70,  166 => 63,  160 => 60,  157 => 59,  151 => 56,  145 => 53,  142 => 52,  140 => 51,  136 => 49,  130 => 46,  127 => 45,  125 => 44,  120 => 42,  114 => 39,  104 => 32,  98 => 28,  90 => 24,  87 => 23,  85 => 22,  82 => 21,  80 => 15,  76 => 14,  73 => 13,  71 => 9,  64 => 5,  58 => 1,);
     }
 
     public function getSourceContext(): Source
@@ -352,8 +361,10 @@ class __TwigTemplate_84dc35e3a0fbdd83aedc7a5be10223c8 extends Template
             <link href=\"https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css\" rel=\"stylesheet\" integrity=\"sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH\" crossorigin=\"anonymous\">
         {% endblock %}
 
+        <link rel=\"stylesheet\" href=\"{{ asset(\x27styles/app.css\x27) }}\">
         {% block javascripts %}
             <!-- Bootstrap 5 JS Bundle -->
+            <script src=\"{{ asset(\x27theme.js\x27) }}\" defer></script>
             <script src=\"https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js\" integrity=\"sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz\" crossorigin=\"anonymous\" defer></script>
             {% block importmap %}{{ importmap(\x27app\x27) }}{% endblock %}
         {% endblock %}
@@ -365,7 +376,7 @@ class __TwigTemplate_84dc35e3a0fbdd83aedc7a5be10223c8 extends Template
             <script src=\"https://cdn.jsdelivr.net/npm/frankenphp-hot-reload/+esm\" type=\"module\"></script>
         {% endif %}
     </head>
-    <body class=\"bg-light\">
+    <body>
         <nav class=\"navbar navbar-expand-lg navbar-dark m2l-navbar mb-4\">
             <div class=\"container\">
                 <a class=\"navbar-brand fw-bold\" href=\"{{ path(\x27app_main\x27) }}\">M2L Sport</a>
@@ -401,6 +412,7 @@ class __TwigTemplate_84dc35e3a0fbdd83aedc7a5be10223c8 extends Template
                         {% endif %}
                     </ul>
                 </div>
+                <button class=\"btn btn-outline-light btn-sm ms-2 m2l-theme-toggle\" data-theme-toggle type=\"button\" aria-pressed=\"false\">Mode sombre : désactivé</button>
             </div>
         </nav>
 

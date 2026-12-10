@@ -162,7 +162,7 @@ class __TwigTemplate_5a627f91271d8f808be2ae36045314f7 extends Template
         if (!$context['_iterated']) {
             // line 33
             yield "            <tr>
-                <td colspan=\"6\">no records found</td>
+                <td colspan=\"6\">Aucun enregistrement trouvé</td>
             </tr>
         ";
         }
@@ -255,7 +255,7 @@ class __TwigTemplate_5a627f91271d8f808be2ae36045314f7 extends Template
             </tr>
         {% else %}
             <tr>
-                <td colspan=\"6\">no records found</td>
+                <td colspan=\"6\">Aucun enregistrement trouvé</td>
             </tr>
         {% endfor %}
         </tbody>
