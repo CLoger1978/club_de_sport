@@ -13,6 +13,7 @@
                 <th>DateDebut</th>
                 <th>Lieu</th>
                 <th>Categorie</th>
+                <th>Sport</th>
                 <th>actions</th>
             </tr>
         </thead>
@@ -24,18 +25,23 @@
                 <td>{{ competition.dateDebut ? competition.dateDebut|date('Y-m-d H:i:s') : '' }}</td>
                 <td>{{ competition.lieu }}</td>
                 <td>{{ competition.categorie }}</td>
+                <td>{{ competition.sport }}</td>
                 <td>
                     <a href="{{ path('app_competition_show', {'id': competition.id}) }}">show</a>
-                    <a href="{{ path('app_competition_edit', {'id': competition.id}) }}">edit</a>
+                    {% if is_granted('ROLE_ADMIN') %}
+                        <a href="{{ path('app_competition_edit', {'id': competition.id}) }}">edit</a>
+                    {% endif %}
                 </td>
             </tr>
         {% else %}
             <tr>
-                <td colspan="6">Aucun enregistrement trouvé</td>
+                <td colspan="7">Aucun enregistrement trouvé</td>
             </tr>
         {% endfor %}
         </tbody>
     </table>
 
-    <a href="{{ path('app_competition_new') }}">Create new</a>
+    {% if is_granted('ROLE_ADMIN') %}
+        <a class="btn btn-primary" href="{{ path('app_competition_new') }}">Créer une compétition</a>
+    {% endif %}
 {% endblock %}

@@ -7,7 +7,7 @@ namespace Proxies\__CG__\App\Entity;
  */
 class User extends \App\Entity\User implements \Doctrine\ORM\Proxy\InternalProxy
 {
-    use \Symfony\Component\VarExporter\LazyGhostTrait {
+     use \Symfony\Component\VarExporter\LazyGhostTrait {
         initializeLazyObject as private;
         setLazyObjectAsInitialized as public __setInitialized;
         isLazyObjectInitialized as private;
@@ -22,6 +22,7 @@ class User extends \App\Entity\User implements \Doctrine\ORM\Proxy\InternalProxy
     
 
     private const LAZY_OBJECT_PROPERTY_SCOPES = [
+        "\0".parent::class."\0".'competitionsParticipations' => [parent::class, 'competitionsParticipations', null, 16],
         "\0".parent::class."\0".'dateNaissance' => [parent::class, 'dateNaissance', null, 16],
         "\0".parent::class."\0".'email' => [parent::class, 'email', null, 16],
         "\0".parent::class."\0".'id' => [parent::class, 'id', null, 16],
@@ -30,6 +31,7 @@ class User extends \App\Entity\User implements \Doctrine\ORM\Proxy\InternalProxy
         "\0".parent::class."\0".'password' => [parent::class, 'password', null, 16],
         "\0".parent::class."\0".'prenom' => [parent::class, 'prenom', null, 16],
         "\0".parent::class."\0".'roles' => [parent::class, 'roles', null, 16],
+        'competitionsParticipations' => [parent::class, 'competitionsParticipations', null, 16],
         'dateNaissance' => [parent::class, 'dateNaissance', null, 16],
         'email' => [parent::class, 'email', null, 16],
         'id' => [parent::class, 'id', null, 16],
@@ -38,7 +40,7 @@ class User extends \App\Entity\User implements \Doctrine\ORM\Proxy\InternalProxy
         'password' => [parent::class, 'password', null, 16],
         'prenom' => [parent::class, 'prenom', null, 16],
         'roles' => [parent::class, 'roles', null, 16],
-    ];
+    ];
 
     public function __isInitialized(): bool
     {

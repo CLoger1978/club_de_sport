@@ -36,6 +36,9 @@
                 <div class="collapse navbar-collapse" id="navbarNav">
                     <ul class="navbar-nav me-auto">
                         <li class="nav-item">
+                            <a class="nav-link" href="{{ path('app_competition_index') }}">Compétitions</a>
+                        </li>
+                        <li class="nav-item">
                             <a class="nav-link" href="{{ path('app_objectif_index') }}">Objectifs</a>
                         </li>
                         <li class="nav-item">
@@ -44,6 +47,14 @@
                         {% if app.user %}
                             <li class="nav-item">
                                 <a class="nav-link" href="{{ path('app_profil') }}">Profil</a>
+                            </li>
+                        {% endif %}
+                        {% if is_granted('ROLE_ADMIN') %}
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ path('app_admin_users') }}">Utilisateurs</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ path('app_admin_teams') }}">Équipes</a>
                             </li>
                         {% endif %}
                     </ul>

@@ -10,6 +10,13 @@
                 <div>
                     <h1 class="h3 mb-1">{{ sportif.prenom }} {{ sportif.nom }}</h1>
                     <p class="text-muted mb-0">{{ sportif.email }}</p>
+                    {% if sportif.numero or sportif.equipe %}
+                        <p class="mb-0 mt-2">
+                            {% if sportif.numero %}Numéro : {{ sportif.numero }}{% endif %}
+                            {% if sportif.numero and sportif.equipe %} · {% endif %}
+                            {% if sportif.equipe %}Équipe : {{ sportif.equipe.nom }}{% endif %}
+                        </p>
+                    {% endif %}
                 </div>
             </div>
         </div>

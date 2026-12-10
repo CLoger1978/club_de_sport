@@ -25,6 +25,9 @@ class Competition
     #[ORM\Column(length: 255)]
     private ?string $categorie = null;
 
+    #[ORM\Column(length: 100, options: ['default' => 'Natation'])]
+    private string $sport = 'Natation';
+
     public function getId(): ?int
     {
         return $this->id;
@@ -74,6 +77,18 @@ class Competition
     public function setCategorie(string $categorie): static
     {
         $this->categorie = $categorie;
+
+        return $this;
+    }
+
+    public function getSport(): string
+    {
+        return $this->sport;
+    }
+
+    public function setSport(string $sport): static
+    {
+        $this->sport = $sport;
 
         return $this;
     }

@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier {{ user.prenom }} {{ user.nom }}{% endblock %}
+
+{% block body %}
+    <h1 class="mb-4">Modifier {{ user.prenom }} {{ user.nom }}</h1>
+
+    {{ form_start(form) }}
+        {{ form_widget(form) }}
+        <button class="btn btn-primary mt-3">Enregistrer</button>
+        <a class="btn btn-link mt-3" href="{{ path('app_admin_users') }}">Annuler</a>
+    {{ form_end(form) }}
+{% endblock %}

@@ -4,6 +4,7 @@ namespace App\Form;
 
 use App\Entity\Competition;
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
@@ -16,6 +17,10 @@ class CompetitionType extends AbstractType
             ->add('dateDebut')
             ->add('lieu')
             ->add('categorie')
+            ->add('sport', ChoiceType::class, [
+                'choices' => ['Natation' => 'Natation'],
+                'label' => 'Sport',
+            ])
         ;
     }
 

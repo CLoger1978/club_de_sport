@@ -13,6 +13,8 @@
             <thead>
                 <tr>
                     <th>Sportif</th>
+                    <th>Numéro</th>
+                    <th>Équipe</th>
                     <th>Indice</th>
                     <th>Competences</th>
                     <th>Progression</th>
@@ -24,6 +26,8 @@
             {% for row in performances %}
                 <tr>
                     <td>{{ row.sportif.prenom }} {{ row.sportif.nom }}</td>
+                    <td>{{ row.sportif.numero ?? '—' }}</td>
+                    <td>{{ row.sportif.equipe ? row.sportif.equipe.nom : '—' }}</td>
                     <td><strong>{{ row.details.indice }}/100</strong></td>
                     <td>{{ row.details.competences }}%</td>
                     <td>{{ row.details.progressionCompetitions }}%</td>
@@ -31,7 +35,7 @@
                     <td><a class="btn btn-sm btn-outline-primary" href="{{ path('app_performance_show', {'id': row.sportif.id}) }}">Voir</a></td>
                 </tr>
             {% else %}
-                <tr><td colspan="6">Aucun sportif trouve.</td></tr>
+                <tr><td colspan="8">Aucun sportif trouve.</td></tr>
             {% endfor %}
             </tbody>
         </table>
