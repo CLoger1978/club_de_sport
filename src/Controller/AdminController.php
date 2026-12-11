@@ -5,9 +5,11 @@ namespace App\Controller;
 use App\Entity\Team;
 use App\Entity\User;
 use App\Form\AdminUserType;
+use App\Form\ImportType;
 use App\Form\TeamType;
 use App\Repository\TeamRepository;
 use App\Repository\UserRepository;
+use App\Service\ImportService;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -25,6 +27,46 @@ final class AdminController extends AbstractController
     {
         return $this->render('admin/users.html.twig', [
             'users' => $userRepository->findBy([], ['nom' => 'ASC', 'prenom' => 'ASC']),
+        ]);
+    }
+
+    #[Route('/import', name: 'app_admin_import', methods: ['GET', 'POST'])]
+    public function import(Request $request, ImportService $importService): Response
+    {
+        $form = $this->createForm(ImportType::class);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $file = $form->get('fichier')->getData();
+            if (!$file instanceof \Symfony\Component\HttpFoundation\File\UploadedFile) {
+                $this->addFlash('error', 'Sélectionnez un fichier à importer.');
+
+                return $this->redirectToRoute('app_admin_import', [], Response::HTTP_SEE_OTHER);
+            }
+
+            try {
+                $result = $importService->import($file, $form->get('type')->getData());
+            } catch (\InvalidArgumentException $exception) {
+                $this->addFlash('error', $exception->getMessage());
+
+                return $this->redirectToRoute('app_admin_import', [], Response::HTTP_SEE_OTHER);
+            }
+
+            $this->addFlash('success', sprintf(
+                'Import terminé : %d élément(s) créé(s), %d mis à jour.',
+                $result['created'],
+                $result['updated'],
+            ));
+
+            if ($result['credentials'] !== []) {
+                $this->addFlash('temporary_credentials', $result['credentials']);
+            }
+
+            return $this->redirectToRoute('app_admin_import', [], Response::HTTP_SEE_OTHER);
+        }
+
+        return $this->render('admin/import.html.twig', [
+            'form' => $form,
         ]);
     }
 

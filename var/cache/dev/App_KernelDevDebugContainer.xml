@@ -512,6 +512,9 @@
     <service id="App\Form\CompetitionType" class="App\Form\CompetitionType" autowire="true" autoconfigure="true">
       <tag name="form.type" csrf_token_id="%.form.type_extension.csrf.token_id%"/>
     </service>
+    <service id="App\Form\ImportType" class="App\Form\ImportType" autowire="true" autoconfigure="true">
+      <tag name="form.type" csrf_token_id="%.form.type_extension.csrf.token_id%"/>
+    </service>
     <service id="App\Form\ObjectifType" class="App\Form\ObjectifType" autowire="true" autoconfigure="true">
       <tag name="form.type" csrf_token_id="%.form.type_extension.csrf.token_id%"/>
     </service>
@@ -544,6 +547,13 @@
     <service id="App\Security\AppCustomAuthenticator" class="App\Security\AppCustomAuthenticator" autowire="true" autoconfigure="true">
       <argument type="service" id="router.default"/>
     </service>
+    <service id="App\Service\ImportService" class="App\Service\ImportService" autowire="true" autoconfigure="true">
+      <argument type="service" id="doctrine.orm.default_entity_manager"/>
+      <argument type="service" id="App\Repository\UserRepository"/>
+      <argument type="service" id="App\Repository\CompetitionRepository"/>
+      <argument type="service" id="App\Repository\TeamRepository"/>
+      <argument type="service" id="security.user_password_hasher"/>
+    </service>
     <service id="App\Service\PerformanceService" class="App\Service\PerformanceService" autowire="true" autoconfigure="true">
       <argument type="service" id="App\Repository\CompetitionParticipationRepository"/>
     </service>
@@ -575,7 +585,7 @@
     </service>
     <service id="argument_resolver.service" class="Symfony\Component\HttpKernel\Controller\ArgumentResolver\ServiceValueResolver">
       <tag name="Symfony\Component\HttpKernel\Controller\ArgumentResolver\ServiceValueResolver" priority="-50">controller.argument_value_resolver</tag>
-      <argument type="service" id=".service_locator.Xr_djCk"/>
+      <argument type="service" id=".service_locator.wbZ3rSm"/>
     </service>
     <service id="argument_resolver.default" class="Symfony\Component\HttpKernel\Controller\ArgumentResolver\DefaultValueResolver">
       <tag name="Symfony\Component\HttpKernel\Controller\ArgumentResolver\DefaultValueResolver" priority="-100">controller.argument_value_resolver</tag>
@@ -1594,6 +1604,7 @@
         <argument>App\Form\AdminUserType</argument>
         <argument>App\Form\CompetitionParticipationType</argument>
         <argument>App\Form\CompetitionType</argument>
+        <argument>App\Form\ImportType</argument>
         <argument>App\Form\ObjectifType</argument>
         <argument>App\Form\TeamType</argument>
         <argument>App\Form\UserType</argument>
@@ -3748,7 +3759,7 @@
     </service>
     <service id="argument_resolver.not_tagged_controller" class="Symfony\Component\HttpKernel\Controller\ArgumentResolver\NotTaggedControllerValueResolver">
       <tag name="controller.argument_value_resolver" priority="-200"/>
-      <argument type="service" id=".service_locator.Xr_djCk"/>
+      <argument type="service" id=".service_locator.wbZ3rSm"/>
     </service>
     <service id="debug.log_processor" class="Symfony\Bridge\Monolog\Processor\DebugProcessor">
       <tag name="kernel.reset" method="reset"/>
@@ -4374,7 +4385,7 @@
       <argument type="service" id="form.registry"/>
     </service>
     <service id="form.extension" class="Symfony\Component\Form\Extension\DependencyInjection\DependencyInjectionExtension">
-      <argument type="service" id=".service_locator.37xDYxk"/>
+      <argument type="service" id=".service_locator.j2NHY2E"/>
       <argument type="collection">
         <argument key="Symfony\Component\Form\Extension\Core\Type\FormType" type="iterator">
           <argument type="service" id="form.type_extension.form.transformation_failure_handling"/>
@@ -4486,6 +4497,7 @@
         <argument key="App\Form\AdminUserType">submit</argument>
         <argument key="App\Form\CompetitionParticipationType">submit</argument>
         <argument key="App\Form\CompetitionType">submit</argument>
+        <argument key="App\Form\ImportType">submit</argument>
         <argument key="App\Form\ObjectifType">submit</argument>
         <argument key="App\Form\TeamType">submit</argument>
         <argument key="App\Form\UserType">submit</argument>
@@ -7919,6 +7931,7 @@
         <argument>App\Form\AdminUserType</argument>
         <argument>App\Form\CompetitionParticipationType</argument>
         <argument>App\Form\CompetitionType</argument>
+        <argument>App\Form\ImportType</argument>
         <argument>App\Form\ObjectifType</argument>
         <argument>App\Form\TeamType</argument>
         <argument>App\Form\UserType</argument>
@@ -7928,6 +7941,7 @@
         <argument>App\Repository\TeamRepository</argument>
         <argument>App\Repository\UserRepository</argument>
         <argument>App\Security\AppCustomAuthenticator</argument>
+        <argument>App\Service\ImportService</argument>
         <argument>App\Service\PerformanceService</argument>
         <argument>controller_resolver</argument>
         <argument>argument_metadata_factory</argument>
@@ -8936,6 +8950,8 @@
         <argument>.abstract.instanceof.App\Form\CompetitionParticipationType</argument>
         <argument>.instanceof.Symfony\Component\Form\FormTypeInterface.0.App\Form\CompetitionType</argument>
         <argument>.abstract.instanceof.App\Form\CompetitionType</argument>
+        <argument>.instanceof.Symfony\Component\Form\FormTypeInterface.0.App\Form\ImportType</argument>
+        <argument>.abstract.instanceof.App\Form\ImportType</argument>
         <argument>.instanceof.Symfony\Component\Form\FormTypeInterface.0.App\Form\ObjectifType</argument>
         <argument>.abstract.instanceof.App\Form\ObjectifType</argument>
         <argument>.instanceof.Symfony\Component\Form\FormTypeInterface.0.App\Form\TeamType</argument>
@@ -8987,6 +9003,8 @@
         <argument>.service_locator.1vYpZ1B.kernel::loadRoutes()</argument>
         <argument>.service_locator.PtMLGj3</argument>
         <argument>.service_locator.PtMLGj3.App\Controller\AdminController::users()</argument>
+        <argument>.service_locator.prquKyt</argument>
+        <argument>.service_locator.prquKyt.App\Controller\AdminController::import()</argument>
         <argument>.service_locator.WhE_99h</argument>
         <argument>.service_locator.WhE_99h.App\Controller\AdminController::editUser()</argument>
         <argument>.service_locator.wz1k46X</argument>
@@ -9031,7 +9049,7 @@
         <argument>.service_locator.INhQMpu.App\Controller\PerformanceController::editParticipation()</argument>
         <argument>.service_locator.0MQaTBY</argument>
         <argument>.service_locator.0MQaTBY.App\Controller\SecurityController::login()</argument>
-        <argument>.service_locator.Xr_djCk</argument>
+        <argument>.service_locator.wbZ3rSm</argument>
         <argument>.service_locator.DA6YX9k</argument>
         <argument>.service_locator.nqEKT7G</argument>
         <argument>.debug.serializer.normalizer.serializer.denormalizer.unwrapping</argument>
@@ -9069,7 +9087,7 @@
         <argument>.debug.value_resolver.argument_resolver.not_tagged_controller</argument>
         <argument>.debug.value_resolver.argument_resolver.request_payload</argument>
         <argument>.debug.value_resolver.argument_resolver.query_parameter_value_resolver</argument>
-        <argument>.service_locator.37xDYxk</argument>
+        <argument>.service_locator.j2NHY2E</argument>
         <argument>messenger.bus.default.middleware.traceable</argument>
         <argument>messenger.bus.default.middleware.add_bus_name_stamp_middleware</argument>
         <argument>messenger.bus.default.middleware.send_message</argument>
@@ -10221,6 +10239,9 @@
         <argument key="CompetitionType" type="collection">
           <argument>App\Form\CompetitionType</argument>
         </argument>
+        <argument key="ImportType" type="collection">
+          <argument>App\Form\ImportType</argument>
+        </argument>
         <argument key="ObjectifType" type="collection">
           <argument>App\Form\ObjectifType</argument>
         </argument>
@@ -10248,6 +10269,9 @@
         <argument key="AppCustomAuthenticator" type="collection">
           <argument>App\Security\AppCustomAuthenticator</argument>
           <argument>debug.App\Security\AppCustomAuthenticator</argument>
+        </argument>
+        <argument key="ImportService" type="collection">
+          <argument>App\Service\ImportService</argument>
         </argument>
         <argument key="PerformanceService" type="collection">
           <argument>App\Service\PerformanceService</argument>
@@ -13390,6 +13414,8 @@
     <service id=".abstract.instanceof.App\Form\CompetitionParticipationType" class="App\Form\CompetitionParticipationType" autowire="true" autoconfigure="true" abstract="true"/>
     <service id=".instanceof.Symfony\Component\Form\FormTypeInterface.0.App\Form\CompetitionType" class="App\Form\CompetitionType" autowire="true" abstract="true"/>
     <service id=".abstract.instanceof.App\Form\CompetitionType" class="App\Form\CompetitionType" autowire="true" autoconfigure="true" abstract="true"/>
+    <service id=".instanceof.Symfony\Component\Form\FormTypeInterface.0.App\Form\ImportType" class="App\Form\ImportType" autowire="true" abstract="true"/>
+    <service id=".abstract.instanceof.App\Form\ImportType" class="App\Form\ImportType" autowire="true" autoconfigure="true" abstract="true"/>
     <service id=".instanceof.Symfony\Component\Form\FormTypeInterface.0.App\Form\ObjectifType" class="App\Form\ObjectifType" autowire="true" abstract="true"/>
     <service id=".abstract.instanceof.App\Form\ObjectifType" class="App\Form\ObjectifType" autowire="true" autoconfigure="true" abstract="true"/>
     <service id=".instanceof.Symfony\Component\Form\FormTypeInterface.0.App\Form\TeamType" class="App\Form\TeamType" autowire="true" abstract="true"/>
@@ -13978,6 +14004,18 @@
       <argument type="service" id="service_container"/>
       <factory service=".service_locator.PtMLGj3" method="withContext"/>
     </service>
+    <service id=".service_locator.prquKyt" class="Symfony\Component\DependencyInjection\ServiceLocator">
+      <tag name="container.service_locator"/>
+      <argument type="collection">
+        <argument key="importService" type="service_closure" id="App\Service\ImportService"/>
+      </argument>
+    </service>
+    <service id=".service_locator.prquKyt.App\Controller\AdminController::import()" class="Symfony\Component\DependencyInjection\ServiceLocator">
+      <tag name="container.service_locator_context" id="App\Controller\AdminController::import()"/>
+      <argument>App\Controller\AdminController::import()</argument>
+      <argument type="service" id="service_container"/>
+      <factory service=".service_locator.prquKyt" method="withContext"/>
+    </service>
     <service id=".service_locator.WhE_99h" class="Symfony\Component\DependencyInjection\ServiceLocator">
       <tag name="container.service_locator"/>
       <argument type="collection">
@@ -14256,7 +14294,7 @@
       <argument type="service" id="service_container"/>
       <factory service=".service_locator.0MQaTBY" method="withContext"/>
     </service>
-    <service id=".service_locator.Xr_djCk" class="Symfony\Component\DependencyInjection\ServiceLocator">
+    <service id=".service_locator.wbZ3rSm" class="Symfony\Component\DependencyInjection\ServiceLocator">
       <tag name="container.service_locator"/>
       <argument type="collection">
         <argument key="kernel::registerContainerConfiguration" type="service_closure" id=".service_locator.1vYpZ1B.kernel::registerContainerConfiguration()"/>
@@ -14264,6 +14302,7 @@
         <argument key="kernel::loadRoutes" type="service_closure" id=".service_locator.1vYpZ1B.kernel::loadRoutes()"/>
         <argument key="App\Kernel::loadRoutes" type="service_closure" id=".service_locator.1vYpZ1B.kernel::loadRoutes()"/>
         <argument key="App\Controller\AdminController::users" type="service_closure" id=".service_locator.PtMLGj3.App\Controller\AdminController::users()"/>
+        <argument key="App\Controller\AdminController::import" type="service_closure" id=".service_locator.prquKyt.App\Controller\AdminController::import()"/>
         <argument key="App\Controller\AdminController::editUser" type="service_closure" id=".service_locator.WhE_99h.App\Controller\AdminController::editUser()"/>
         <argument key="App\Controller\AdminController::teams" type="service_closure" id=".service_locator.wz1k46X.App\Controller\AdminController::teams()"/>
         <argument key="App\Controller\AdminController::newTeam" type="service_closure" id=".service_locator.3BoFVFw.App\Controller\AdminController::newTeam()"/>
@@ -14293,6 +14332,7 @@
         <argument key="kernel:registerContainerConfiguration" type="service_closure" id=".service_locator.1vYpZ1B.kernel::registerContainerConfiguration()"/>
         <argument key="kernel:loadRoutes" type="service_closure" id=".service_locator.1vYpZ1B.kernel::loadRoutes()"/>
         <argument key="App\Controller\AdminController:users" type="service_closure" id=".service_locator.PtMLGj3.App\Controller\AdminController::users()"/>
+        <argument key="App\Controller\AdminController:import" type="service_closure" id=".service_locator.prquKyt.App\Controller\AdminController::import()"/>
         <argument key="App\Controller\AdminController:editUser" type="service_closure" id=".service_locator.WhE_99h.App\Controller\AdminController::editUser()"/>
         <argument key="App\Controller\AdminController:teams" type="service_closure" id=".service_locator.wz1k46X.App\Controller\AdminController::teams()"/>
         <argument key="App\Controller\AdminController:newTeam" type="service_closure" id=".service_locator.3BoFVFw.App\Controller\AdminController::newTeam()"/>
@@ -14504,12 +14544,13 @@
       <argument type="service" id="argument_resolver.query_parameter_value_resolver"/>
       <argument type="service" id="debug.stopwatch"/>
     </service>
-    <service id=".service_locator.37xDYxk" class="Symfony\Component\DependencyInjection\ServiceLocator">
+    <service id=".service_locator.j2NHY2E" class="Symfony\Component\DependencyInjection\ServiceLocator">
       <tag name="container.service_locator"/>
       <argument type="collection">
         <argument key="App\Form\AdminUserType" type="service_closure" id="App\Form\AdminUserType"/>
         <argument key="App\Form\CompetitionParticipationType" type="service_closure" id="App\Form\CompetitionParticipationType"/>
         <argument key="App\Form\CompetitionType" type="service_closure" id="App\Form\CompetitionType"/>
+        <argument key="App\Form\ImportType" type="service_closure" id="App\Form\ImportType"/>
         <argument key="App\Form\ObjectifType" type="service_closure" id="App\Form\ObjectifType"/>
         <argument key="App\Form\TeamType" type="service_closure" id="App\Form\TeamType"/>
         <argument key="App\Form\UserType" type="service_closure" id="App\Form\UserType"/>
@@ -16703,7 +16744,7 @@
     <service id="doctrine.fixtures.provider" alias="doctrine.fixtures.loader"/>
     <service id="container.env_var_processors_locator" alias=".service_locator.ryAvHi4" public="true"/>
     <service id="twig.loader.filesystem" alias="twig.loader.native_filesystem"/>
-    <service id="argument_resolver.controller_locator" alias=".service_locator.Xr_djCk"/>
+    <service id="argument_resolver.controller_locator" alias=".service_locator.wbZ3rSm"/>
     <service id="doctrine.id_generator_locator" alias=".service_locator.W55Po6X"/>
     <service id="twig.loader" alias="twig.loader.native_filesystem"/>
     <service id=".Psr\Log\LoggerInterface $request" alias="monolog.logger.request"/>
@@ -16763,6 +16804,7 @@
     <service id="doctrine.orm.default_metadata_driver" alias=".doctrine.orm.default_metadata_driver"/>
     <service id=".service_locator.c0wzfI4" alias=".service_locator.1vYpZ1B"/>
     <service id=".service_locator.yZty4YD" alias=".service_locator.PtMLGj3"/>
+    <service id=".service_locator.vrfIg8k" alias=".service_locator.prquKyt"/>
     <service id=".service_locator.KTgUNpw" alias=".service_locator.WhE_99h"/>
     <service id=".service_locator.4w_XfLp" alias=".service_locator.wz1k46X"/>
     <service id=".service_locator.UOV1jy9" alias=".service_locator.3BoFVFw"/>

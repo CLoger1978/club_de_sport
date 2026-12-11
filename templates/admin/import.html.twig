@@ -1,0 +1,104 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Importer des données{% endblock %}
+
+{% block body %}
+    <h1 class="mb-4">Importer des sportifs ou des compétitions</h1>
+
+    {% for message in app.flashes('success') %}
+        <div class="alert alert-success">{{ message }}</div>
+    {% endfor %}
+    {% for message in app.flashes('error') %}
+        <div class="alert alert-danger">{{ message }}</div>
+    {% endfor %}
+
+    {% for credentials in app.flashes('temporary_credentials') %}
+        <div class="alert alert-warning">
+            <h2 class="h5">Mots de passe temporaires — à conserver maintenant</h2>
+            <p>Ces mots de passe ne seront affichés qu’une seule fois. Transmettez-les aux sportifs de façon sécurisée.</p>
+            <div class="table-responsive">
+                <table class="table table-sm mb-0">
+                    <thead><tr><th>E-mail</th><th>Mot de passe temporaire</th></tr></thead>
+                    <tbody>
+                    {% for credential in credentials %}
+                        <tr><td>{{ credential.email }}</td><td><code>{{ credential.password }}</code></td></tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    {% endfor %}
+
+    <div class="card mb-4">
+        <div class="card-body">
+            {{ form_start(form) }}
+                {{ form_row(form.type) }}
+                {{ form_row(form.fichier) }}
+                <button class="btn btn-primary" type="submit">Importer</button>
+            {{ form_end(form) }}
+        </div>
+    </div>
+
+    <section class="mb-4">
+        <h2 class="h5">Format JSON — sportifs</h2>
+        <pre class="p-3 rounded bg-body-secondary"><code>{
+  "sportifs": [
+    {
+      "email": "lea@example.fr",
+      "prenom": "Léa",
+      "nom": "Martin",
+      "dateNaissance": "2007-05-03",
+      "numero": 12,
+      "equipe": "Avenirs"
+    }
+  ]
+}</code></pre>
+    </section>
+
+    <section class="mb-4">
+        <h2 class="h5">Format XML — sportifs</h2>
+        <pre class="p-3 rounded bg-body-secondary"><code>&lt;sportifs&gt;
+  &lt;sportif&gt;
+    &lt;email&gt;lea@example.fr&lt;/email&gt;
+    &lt;prenom&gt;Léa&lt;/prenom&gt;
+    &lt;nom&gt;Martin&lt;/nom&gt;
+    &lt;dateNaissance&gt;2007-05-03&lt;/dateNaissance&gt;
+    &lt;numero&gt;12&lt;/numero&gt;
+    &lt;equipe&gt;Avenirs&lt;/equipe&gt;
+  &lt;/sportif&gt;
+&lt;/sportifs&gt;</code></pre>
+    </section>
+
+    <section class="mb-4">
+        <h2 class="h5">Format JSON — compétitions</h2>
+        <pre class="p-3 rounded bg-body-secondary"><code>{
+  "competitions": [
+    {
+      "nom": "Meeting régional",
+      "dateDebut": "2026-07-12T09:00:00",
+      "lieu": "Piscine municipale",
+      "categorie": "Régionale"
+    }
+  ]
+}</code></pre>
+<p>Le même fichier au format XML :</p>
+<pre class="p-3 rounded bg-body-secondary"><code>&lt;competitions&gt;
+  &lt;competition&gt;
+    &lt;nom&gt;Meeting régional&lt;/nom&gt;
+    &lt;dateDebut&gt;2026-07-12T09:00:00&lt;/dateDebut&gt;
+    &lt;lieu&gt;Piscine municipale&lt;/lieu&gt;
+    &lt;categorie&gt;Régionale&lt;/categorie&gt;
+  &lt;/competition&gt;
+&lt;/competitions&gt;</code></pre>
+    </section>
+
+    <ul>
+        <li>Les dates de naissance utilisent le format <code>AAAA-MM-JJ</code>. La date d’une compétition accepte aussi l’heure, par exemple <code>AAAA-MM-JJTHH:MM:SS</code>.</li>
+        <li>Une équipe indiquée pour un sportif doit déjà exister. Laissez le champ absent ou vide pour ne pas assigner d’équipe.</li>
+        <li>Les sportifs existants sont mis à jour par adresse e-mail; leur mot de passe et leurs rôles sont conservés. Les nouveaux reçoivent un mot de passe temporaire.</li>
+        <li>Une compétition existante est reconnue par son nom, sa date et son lieu. Le sport importé est toujours défini comme natation.</li>
+        <li>Un fichier invalide est refusé sans importer ses lignes. Taille maximale : 2 Mo.</li>
+    </ul>
+
+    <a class="btn btn-link" href="{{ path('app_admin_users') }}">Retour aux utilisateurs</a>
+{% endblock %}
