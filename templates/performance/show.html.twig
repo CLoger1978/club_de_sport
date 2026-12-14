@@ -6,11 +6,11 @@
     <div class="d-flex justify-content-between align-items-center mb-4">
         <div>
             <h1>{{ sportif.prenom }} {{ sportif.nom }}</h1>
-            {% if sportif.numero or sportif.equipe %}
+            {% if sportif.numero or sportif.groupe %}
                 <p class="text-muted mb-0">
                     {% if sportif.numero %}Numéro : {{ sportif.numero }}{% endif %}
-                    {% if sportif.numero and sportif.equipe %} · {% endif %}
-                    {% if sportif.equipe %}Équipe : {{ sportif.equipe.nom }}{% endif %}
+                    {% if sportif.numero and sportif.groupe %} · {% endif %}
+                    {% if sportif.groupe %}Groupe : {{ sportif.groupe.nom }}{% endif %}
                 </p>
             {% endif %}
             <p class="text-muted mb-0">Indice de performance</p>

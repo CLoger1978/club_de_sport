@@ -2,22 +2,22 @@
 
 namespace App\Form;
 
-use App\Entity\Team;
+use App\Entity\Groupe;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
-class TeamType extends AbstractType
+class GroupeType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
-        $builder->add('nom', null, ['label' => 'Nom de l’équipe']);
+        $builder->add('nom', null, ['label' => 'Nom du groupe']);
     }
 
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
-            'data_class' => Team::class,
+            'data_class' => Groupe::class,
         ]);
     }
 }

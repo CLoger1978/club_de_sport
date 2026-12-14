@@ -14,7 +14,7 @@
                 <tr>
                     <th>Sportif</th>
                     <th>Numéro</th>
-                    <th>Équipe</th>
+                    <th>Groupe</th>
                     <th>Indice</th>
                     <th>Competences</th>
                     <th>Progression</th>
@@ -27,7 +27,7 @@
                 <tr>
                     <td>{{ row.sportif.prenom }} {{ row.sportif.nom }}</td>
                     <td>{{ row.sportif.numero ?? '—' }}</td>
-                    <td>{{ row.sportif.equipe ? row.sportif.equipe.nom : '—' }}</td>
+                    <td>{{ row.sportif.groupe ? row.sportif.groupe.nom : '—' }}</td>
                     <td><strong>{{ row.details.indice }}/100</strong></td>
                     <td>{{ row.details.competences }}%</td>
                     <td>{{ row.details.progressionCompetitions }}%</td>

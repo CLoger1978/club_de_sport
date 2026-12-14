@@ -4,7 +4,7 @@ namespace App\Tests\Service;
 
 use App\Entity\User;
 use App\Repository\CompetitionRepository;
-use App\Repository\TeamRepository;
+use App\Repository\GroupeRepository;
 use App\Repository\UserRepository;
 use App\Service\ImportService;
 use Doctrine\ORM\EntityManagerInterface;
@@ -46,7 +46,7 @@ final class ImportServiceTest extends TestCase
             $entityManager,
             $users,
             $this->createMock(CompetitionRepository::class),
-            $this->createMock(TeamRepository::class),
+            $this->createMock(GroupeRepository::class),
             $hasher,
         );
 
@@ -89,7 +89,7 @@ final class ImportServiceTest extends TestCase
             $entityManager,
             $users,
             $this->createMock(CompetitionRepository::class),
-            $this->createMock(TeamRepository::class),
+            $this->createMock(GroupeRepository::class),
             $hasher,
         );
 
@@ -118,7 +118,7 @@ final class ImportServiceTest extends TestCase
             $entityManager,
             $this->createMock(UserRepository::class),
             $this->createMock(CompetitionRepository::class),
-            $this->createMock(TeamRepository::class),
+            $this->createMock(GroupeRepository::class),
             $this->createMock(UserPasswordHasherInterface::class),
         );
 

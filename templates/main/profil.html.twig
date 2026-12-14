@@ -10,11 +10,11 @@
                 <div>
                     <h1 class="h3 mb-1">{{ sportif.prenom }} {{ sportif.nom }}</h1>
                     <p class="text-muted mb-0">{{ sportif.email }}</p>
-                    {% if sportif.numero or sportif.equipe %}
+                    {% if sportif.numero or sportif.groupe %}
                         <p class="mb-0 mt-2">
                             {% if sportif.numero %}Numéro : {{ sportif.numero }}{% endif %}
-                            {% if sportif.numero and sportif.equipe %} · {% endif %}
-                            {% if sportif.equipe %}Équipe : {{ sportif.equipe.nom }}{% endif %}
+                            {% if sportif.numero and sportif.groupe %} · {% endif %}
+                            {% if sportif.groupe %}Groupe : {{ sportif.groupe.nom }}{% endif %}
                         </p>
                     {% endif %}
                 </div>

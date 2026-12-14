@@ -2,12 +2,12 @@
 
 namespace App\Controller;
 
-use App\Entity\Team;
+use App\Entity\Groupe;
 use App\Entity\User;
 use App\Form\AdminUserType;
 use App\Form\ImportType;
-use App\Form\TeamType;
-use App\Repository\TeamRepository;
+use App\Form\GroupeType;
+use App\Repository\GroupeRepository;
 use App\Repository\UserRepository;
 use App\Service\ImportService;
 use Doctrine\ORM\EntityManagerInterface;
@@ -99,74 +99,74 @@ final class AdminController extends AbstractController
         ]);
     }
 
-    #[Route('/equipes', name: 'app_admin_teams', methods: ['GET'])]
-    public function teams(TeamRepository $teamRepository): Response
+    #[Route('/groupes', name: 'app_admin_groups', methods: ['GET'])]
+    public function groups(GroupeRepository $groupeRepository): Response
     {
-        return $this->render('admin/teams.html.twig', [
-            'teams' => $teamRepository->findBy([], ['nom' => 'ASC']),
+        return $this->render('admin/groups.html.twig', [
+            'groups' => $groupeRepository->findBy([], ['nom' => 'ASC']),
         ]);
     }
 
-    #[Route('/equipe/nouvelle', name: 'app_admin_team_new', methods: ['GET', 'POST'])]
-    public function newTeam(Request $request, EntityManagerInterface $entityManager): Response
+    #[Route('/groupe/nouveau', name: 'app_admin_group_new', methods: ['GET', 'POST'])]
+    public function newGroup(Request $request, EntityManagerInterface $entityManager): Response
     {
-        $team = new Team();
-        $form = $this->createForm(TeamType::class, $team);
+        $groupe = new Groupe();
+        $form = $this->createForm(GroupeType::class, $groupe);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $entityManager->persist($team);
+            $entityManager->persist($groupe);
             $entityManager->flush();
 
-            return $this->redirectToRoute('app_admin_teams', [], Response::HTTP_SEE_OTHER);
+            return $this->redirectToRoute('app_admin_groups', [], Response::HTTP_SEE_OTHER);
         }
 
-        return $this->render('admin/edit_team.html.twig', [
-            'team' => $team,
+        return $this->render('admin/edit_group.html.twig', [
+            'groupe' => $groupe,
             'form' => $form,
         ]);
     }
 
-    #[Route('/equipe/{id}/modifier', name: 'app_admin_team_edit', methods: ['GET', 'POST'])]
-    public function editTeam(Request $request, Team $team, EntityManagerInterface $entityManager): Response
+    #[Route('/groupe/{id}/modifier', name: 'app_admin_group_edit', methods: ['GET', 'POST'])]
+    public function editGroup(Request $request, Groupe $groupe, EntityManagerInterface $entityManager): Response
     {
-        $form = $this->createForm(TeamType::class, $team);
+        $form = $this->createForm(GroupeType::class, $groupe);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->flush();
 
-            return $this->redirectToRoute('app_admin_teams', [], Response::HTTP_SEE_OTHER);
+            return $this->redirectToRoute('app_admin_groups', [], Response::HTTP_SEE_OTHER);
         }
 
-        return $this->render('admin/edit_team.html.twig', [
-            'team' => $team,
+        return $this->render('admin/edit_group.html.twig', [
+            'groupe' => $groupe,
             'form' => $form,
         ]);
     }
 
-    #[Route('/equipe/{id}/supprimer', name: 'app_admin_team_delete', methods: ['POST'], requirements: ['id' => '\d+'])]
-    public function deleteTeam(
+    #[Route('/groupe/{id}/supprimer', name: 'app_admin_group_delete', methods: ['POST'], requirements: ['id' => '\d+'])]
+    public function deleteGroup(
         Request $request,
-        Team $team,
+        Groupe $groupe,
         UserRepository $userRepository,
         EntityManagerInterface $entityManager,
     ): Response {
-        if (!$this->isCsrfTokenValid('delete-team-'.$team->getId(), $request->getPayload()->getString('_token'))) {
-            $this->addFlash('error', 'La demande de suppression de l’équipe n’est pas valide.');
+        if (!$this->isCsrfTokenValid('delete-group-'.$groupe->getId(), $request->getPayload()->getString('_token'))) {
+            $this->addFlash('error', 'La demande de suppression du groupe n’est pas valide.');
 
-            return $this->redirectToRoute('app_admin_teams', [], Response::HTTP_SEE_OTHER);
+            return $this->redirectToRoute('app_admin_groups', [], Response::HTTP_SEE_OTHER);
         }
 
-        foreach ($userRepository->findBy(['equipe' => $team]) as $user) {
-            $user->setEquipe(null);
+        foreach ($userRepository->findBy(['groupe' => $groupe]) as $user) {
+            $user->setGroupe(null);
         }
 
-        $entityManager->remove($team);
+        $entityManager->remove($groupe);
         $entityManager->flush();
 
-        $this->addFlash('success', 'L’équipe a été supprimée. Les sportifs concernés ne sont plus assignés à une équipe.');
+        $this->addFlash('success', 'Le groupe a été supprimé. Les sportifs concernés ne sont plus assignés à un groupe.');
 
-        return $this->redirectToRoute('app_admin_teams', [], Response::HTTP_SEE_OTHER);
+        return $this->redirectToRoute('app_admin_groups', [], Response::HTTP_SEE_OTHER);
     }
 }

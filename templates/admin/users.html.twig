@@ -15,7 +15,7 @@
     <div class="table-responsive">
         <table class="table table-striped align-middle">
             <thead>
-                <tr><th>Sportif</th><th>E-mail</th><th>Numéro</th><th>Équipe</th><th>Rôles</th><th></th></tr>
+                <tr><th>Sportif</th><th>E-mail</th><th>Numéro</th><th>Groupe</th><th>Rôles</th><th></th></tr>
             </thead>
             <tbody>
             {% for user in users %}
@@ -23,7 +23,7 @@
                     <td>{{ user.prenom }} {{ user.nom }}</td>
                     <td>{{ user.email }}</td>
                     <td>{{ user.numero ?? '—' }}</td>
-                    <td>{{ user.equipe ? user.equipe.nom : '—' }}</td>
+                    <td>{{ user.groupe ? user.groupe.nom : '—' }}</td>
                     <td>{{ user.roles|join(', ') }}</td>
                     <td><a class="btn btn-sm btn-outline-primary" href="{{ path('app_admin_user_edit', {id: user.id}) }}">Modifier</a></td>
                 </tr>

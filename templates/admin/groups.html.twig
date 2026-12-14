@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Gestion des groupes{% endblock %}
+
+{% block body %}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Groupes de natation</h1>
+        <a class="btn btn-primary" href="{{ path('app_admin_group_new') }}">Créer un groupe</a>
+    </div>
+
+    {% for message in app.flashes('success') %}
+        <div class="alert alert-success">{{ message }}</div>
+    {% endfor %}
+    {% for message in app.flashes('error') %}
+        <div class="alert alert-danger">{{ message }}</div>
+    {% endfor %}
+
+    <div class="list-group">
+        {% for groupe in groups %}
+            <a class="list-group-item list-group-item-action" href="{{ path('app_admin_group_edit', {id: groupe.id}) }}">{{ groupe.nom }} <span class="float-end">Modifier</span></a>
+        {% else %}
+            <div class="list-group-item text-muted">Aucun groupe. Créez-en un pour l’assigner aux sportifs.</div>
+        {% endfor %}
+    </div>
+{% endblock %}

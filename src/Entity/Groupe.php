@@ -2,11 +2,11 @@
 
 namespace App\Entity;
 
-use App\Repository\TeamRepository;
+use App\Repository\GroupeRepository;
 use Doctrine\ORM\Mapping as ORM;
 
-#[ORM\Entity(repositoryClass: TeamRepository::class)]
-class Team
+#[ORM\Entity(repositoryClass: GroupeRepository::class)]
+class Groupe
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]

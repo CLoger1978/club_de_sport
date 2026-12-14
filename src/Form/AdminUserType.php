@@ -2,7 +2,7 @@
 
 namespace App\Form;
 
-use App\Entity\Team;
+use App\Entity\Groupe;
 use App\Entity\User;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
@@ -44,11 +44,11 @@ class AdminUserType extends AbstractType
                 'required' => false,
                 'constraints' => [new Range(min: 1)],
             ])
-            ->add('equipe', EntityType::class, [
-                'class' => Team::class,
+            ->add('groupe', EntityType::class, [
+                'class' => Groupe::class,
                 'choice_label' => 'nom',
-                'label' => 'Équipe',
-                'placeholder' => 'Aucune équipe',
+                'label' => 'Groupe',
+                'placeholder' => 'Aucun groupe',
                 'required' => false,
             ])
             ->add('nouveauMotDePasse', PasswordType::class, [

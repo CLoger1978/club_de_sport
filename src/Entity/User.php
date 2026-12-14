@@ -48,7 +48,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private ?int $numero = null;
 
     #[ORM\ManyToOne]
-    private ?Team $equipe = null;
+    private ?Groupe $groupe = null;
 
     /**
      * @var Collection<int, Objectif>
@@ -197,14 +197,14 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this;
     }
 
-    public function getEquipe(): ?Team
+    public function getGroupe(): ?Groupe
     {
-        return $this->equipe;
+        return $this->groupe;
     }
 
-    public function setEquipe(?Team $equipe): static
+    public function setGroupe(?Groupe $groupe): static
     {
-        $this->equipe = $equipe;
+        $this->groupe = $groupe;
 
         return $this;
     }

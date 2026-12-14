@@ -3,10 +3,10 @@
 namespace App\Service;
 
 use App\Entity\Competition;
-use App\Entity\Team;
+use App\Entity\Groupe;
 use App\Entity\User;
 use App\Repository\CompetitionRepository;
-use App\Repository\TeamRepository;
+use App\Repository\GroupeRepository;
 use App\Repository\UserRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
@@ -18,7 +18,7 @@ final class ImportService
         private EntityManagerInterface $entityManager,
         private UserRepository $userRepository,
         private CompetitionRepository $competitionRepository,
-        private TeamRepository $teamRepository,
+        private GroupeRepository $groupeRepository,
         private UserPasswordHasherInterface $passwordHasher,
     ) {
     }
@@ -84,7 +84,7 @@ final class ImportService
                         ->setPrenom($record['prenom'])
                         ->setDateNaissance($record['dateNaissance'])
                         ->setNumero($record['numero'])
-                        ->setEquipe($record['equipe']);
+                        ->setGroupe($record['groupe']);
                     $this->entityManager->persist($user);
 
                     continue;
@@ -177,7 +177,7 @@ final class ImportService
 
     /**
      * @param list<array<string, mixed>> $rows
-     * @return list<array{existing: ?User, email: string, nom: string, prenom: string, dateNaissance: \DateTime, numero: ?int, equipe: ?Team}>
+     * @return list<array{existing: ?User, email: string, nom: string, prenom: string, dateNaissance: \DateTime, numero: ?int, groupe: ?Groupe}>
      */
     private function prepareAthletes(array $rows): array
     {
@@ -211,15 +211,15 @@ final class ImportService
                 $numero = (int) $numeroValue;
             }
 
-            $teamName = trim((string) ($row['equipe'] ?? ''));
-            $team = null;
-            if ($teamName !== '') {
-                if (strlen($teamName) > 255) {
-                    throw new \InvalidArgumentException(sprintf('Le nom de l’équipe de la ligne %d dépasse 255 caractères.', $rowNumber));
+            $groupeName = trim((string) ($row['groupe'] ?? ''));
+            $groupe = null;
+            if ($groupeName !== '') {
+                if (strlen($groupeName) > 255) {
+                    throw new \InvalidArgumentException(sprintf('Le nom du groupe de la ligne %d dépasse 255 caractères.', $rowNumber));
                 }
-                $team = $this->teamRepository->findOneBy(['nom' => $teamName]);
-                if ($team === null) {
-                    throw new \InvalidArgumentException(sprintf('L’équipe "%s" de la ligne %d n’existe pas.', $teamName, $rowNumber));
+                $groupe = $this->groupeRepository->findOneBy(['nom' => $groupeName]);
+                if ($groupe === null) {
+                    throw new \InvalidArgumentException(sprintf('Le groupe "%s" de la ligne %d n’existe pas.', $groupeName, $rowNumber));
                 }
             }
 
@@ -230,7 +230,7 @@ final class ImportService
                 'prenom' => $prenom,
                 'dateNaissance' => $dateNaissance,
                 'numero' => $numero,
-                'equipe' => $team,
+                'groupe' => $groupe,
             ];
         }
 
