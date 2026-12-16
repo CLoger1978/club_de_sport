@@ -441,3 +441,5 @@ f2a5e5,127.0.0.1,GET,http://127.0.0.1:8000/performance/participation/new,1796917
 ada954,127.0.0.1,GET,http://127.0.0.1:8000/competition/1/edit,1796917682,,200,request
 8c137b,127.0.0.1,GET,http://127.0.0.1:8000/competition,1796917689,,200,request
 ce8bb0,127.0.0.1,GET,http://127.0.0.1:8000/,1796917691,,200,request
+2a91d2,127.0.0.1,GET,http://127.0.0.1:8000/admin/groupes,1797430649,aaf8f7,500,request
+aaf8f7,127.0.0.1,GET,http://127.0.0.1:8000/admin/groupes,1797430649,,500,request

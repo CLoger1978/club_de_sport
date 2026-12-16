@@ -100,10 +100,29 @@ final class AdminController extends AbstractController
     }
 
     #[Route('/groupes', name: 'app_admin_groups', methods: ['GET'])]
-    public function groups(GroupeRepository $groupeRepository): Response
+    public function groups(GroupeRepository $groupeRepository, UserRepository $userRepository): Response
     {
+        $groups = $groupeRepository->findBy([], ['nom' => 'ASC']);
+        $users = $userRepository->findBy([], ['nom' => 'ASC', 'prenom' => 'ASC']);
+        $membersByGroup = [];
+        $usersWithoutGroup = [];
+
+        foreach ($groups as $groupe) {
+            $membersByGroup[$groupe->getId()] = [];
+        }
+        foreach ($users as $user) {
+            $groupe = $user->getGroupe();
+            if ($groupe === null) {
+                $usersWithoutGroup[] = $user;
+                continue;
+            }
+            $membersByGroup[$groupe->getId()][] = $user;
+        }
+
         return $this->render('admin/groups.html.twig', [
-            'groups' => $groupeRepository->findBy([], ['nom' => 'ASC']),
+            'groups' => $groups,
+            'membersByGroup' => $membersByGroup,
+            'usersWithoutGroup' => $usersWithoutGroup,
         ]);
     }
 
