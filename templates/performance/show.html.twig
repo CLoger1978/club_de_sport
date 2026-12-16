@@ -15,7 +15,7 @@
             {% endif %}
             <p class="text-muted mb-0">Indice de performance</p>
         </div>
-        {% if is_granted('ROLE_ANIMATEUR') %}
+        {% if is_granted('ROLE_ENTRAINEUR') %}
             <a class="btn btn-primary" href="{{ path('app_performance_participation_new') }}">Ajouter une competition</a>
         {% endif %}
     </div>
@@ -56,13 +56,13 @@
     <h2 class="h4">Objectifs</h2>
     <div class="table-responsive mb-4">
         <table class="table table-striped">
-            <thead><tr><th>Objectif</th><th>Statut</th><th>Commentaire animateur</th></tr></thead>
+            <thead><tr><th>Objectif</th><th>Statut</th><th>Commentaire entraîneur</th></tr></thead>
             <tbody>
             {% for objectif in sportif.objectifs %}
                 <tr>
                     <td>{{ objectif.titre }}</td>
                     <td>{{ objectif.statut }}</td>
-                    <td>{{ objectif.commentaireAnimateur|default('Aucun commentaire') }}</td>
+                    <td>{{ objectif.commentaireEntraineur|default('Aucun commentaire') }}</td>
                 </tr>
             {% else %}
                 <tr><td colspan="3">Aucun objectif fixe.</td></tr>
@@ -74,18 +74,18 @@
     <h2 class="h4">Competitions</h2>
     <div class="table-responsive">
         <table class="table table-striped">
-            <thead><tr><th>Competition</th><th>Progression</th>{% if is_granted('ROLE_ANIMATEUR') %}<th>Action</th>{% endif %}</tr></thead>
+            <thead><tr><th>Competition</th><th>Progression</th>{% if is_granted('ROLE_ENTRAINEUR') %}<th>Action</th>{% endif %}</tr></thead>
             <tbody>
             {% for participation in participations %}
                 <tr>
                     <td>{{ participation.competition.nom }}</td>
                     <td>{{ participation.progression }}%</td>
-                    {% if is_granted('ROLE_ANIMATEUR') %}
+                    {% if is_granted('ROLE_ENTRAINEUR') %}
                         <td><a href="{{ path('app_performance_participation_edit', {'id': participation.id}) }}">Modifier</a></td>
                     {% endif %}
                 </tr>
             {% else %}
-                <tr><td colspan="{{ is_granted('ROLE_ANIMATEUR') ? 3 : 2 }}">Aucune competition enregistrée.</td></tr>
+                <tr><td colspan="{{ is_granted('ROLE_ENTRAINEUR') ? 3 : 2 }}">Aucune competition enregistrée.</td></tr>
             {% endfor %}
             </tbody>
         </table>

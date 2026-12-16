@@ -62,10 +62,17 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\OneToMany(targetEntity: CompetitionParticipation::class, mappedBy: 'sportif', orphanRemoval: true)]
     private Collection $competitionsParticipations;
 
+    /**
+     * @var Collection<int, Entrainement>
+     */
+    #[ORM\ManyToMany(targetEntity: Entrainement::class, mappedBy: 'nageurs')]
+    private Collection $entrainements;
+
     public function __construct()
     {
         $this->objectifs = new ArrayCollection();
         $this->competitionsParticipations = new ArrayCollection();
+        $this->entrainements = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -266,5 +273,13 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         }
 
         return $this;
+    }
+
+    /**
+     * @return Collection<int, Entrainement>
+     */
+    public function getEntrainements(): Collection
+    {
+        return $this->entrainements;
     }
 }

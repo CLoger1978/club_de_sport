@@ -28,12 +28,12 @@ final class PerformanceController extends AbstractController
         /** @var User $currentUser */
         $currentUser = $this->getUser();
 
-        if ($this->isGranted('ROLE_ANIMATEUR')) {
+        if ($this->isGranted('ROLE_ENTRAINEUR')) {
             $sportifs = $userRepository->findAll();
             $performances = [];
 
             foreach ($sportifs as $sportif) {
-                if (in_array('ROLE_ANIMATEUR', $sportif->getRoles(), true)
+                if (in_array('ROLE_ENTRAINEUR', $sportif->getRoles(), true)
                     || in_array('ROLE_ADMIN', $sportif->getRoles(), true)
                 ) {
                     continue;
@@ -66,7 +66,7 @@ final class PerformanceController extends AbstractController
         /** @var User $currentUser */
         $currentUser = $this->getUser();
 
-        if (!$this->isGranted('ROLE_ANIMATEUR') && $currentUser !== $sportif) {
+        if (!$this->isGranted('ROLE_ENTRAINEUR') && $currentUser !== $sportif) {
             throw $this->createAccessDeniedException();
         }
 
@@ -78,7 +78,7 @@ final class PerformanceController extends AbstractController
     }
 
     #[Route('/participation/new', name: 'app_performance_participation_new', methods: ['GET', 'POST'])]
-    #[IsGranted('ROLE_ANIMATEUR')]
+    #[IsGranted('ROLE_ENTRAINEUR')]
     public function newParticipation(
         Request $request,
         EntityManagerInterface $entityManager,
@@ -101,7 +101,7 @@ final class PerformanceController extends AbstractController
     }
 
     #[Route('/participation/{id}/edit', name: 'app_performance_participation_edit', methods: ['GET', 'POST'])]
-    #[IsGranted('ROLE_ANIMATEUR')]
+    #[IsGranted('ROLE_ENTRAINEUR')]
     public function editParticipation(
         Request $request,
         CompetitionParticipation $participation,

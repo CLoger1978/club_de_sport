@@ -30,6 +30,32 @@ final class AdminController extends AbstractController
         ]);
     }
 
+    #[Route('/utilisateur/nouveau', name: 'app_admin_user_new', methods: ['GET', 'POST'])]
+    public function newUser(
+        Request $request,
+        EntityManagerInterface $entityManager,
+        UserPasswordHasherInterface $passwordHasher,
+    ): Response {
+        $user = (new User())->setRoles(['ROLE_USER']);
+        $form = $this->createForm(AdminUserType::class, $user, ['is_new' => true]);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $user->setPassword($passwordHasher->hashPassword($user, $form->get('nouveauMotDePasse')->getData()));
+            $entityManager->persist($user);
+            $entityManager->flush();
+
+            $this->addFlash('success', 'Le compte utilisateur a été créé.');
+
+            return $this->redirectToRoute('app_admin_users', [], Response::HTTP_SEE_OTHER);
+        }
+
+        return $this->render('admin/edit_user.html.twig', [
+            'user' => $user,
+            'form' => $form,
+        ]);
+    }
+
     #[Route('/import', name: 'app_admin_import', methods: ['GET', 'POST'])]
     public function import(Request $request, ImportService $importService): Response
     {

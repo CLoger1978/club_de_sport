@@ -17,7 +17,7 @@ class ObjectifType extends AbstractType
             ->add('titre')
             ->add('description')
             ->add('statut')
-            ->add('commentaireAnimateur')
+            ->add('commentaireEntraineur', null, ['label' => 'Commentaire de l’entraîneur'])
             ->add('sportif', EntityType::class, [
                 'class' => User::class,
                 'choice_label' => 'email', // Affiche l'adresse email au lieu de l'ID dans la liste déroulante

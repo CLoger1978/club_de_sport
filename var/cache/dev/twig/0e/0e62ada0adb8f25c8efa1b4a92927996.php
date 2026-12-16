@@ -78,7 +78,7 @@ class __TwigTemplate_5a627f91271d8f808be2ae36045314f7 extends Template
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f = $this->extensions["Symfony\\Bridge\\Twig\\Extension\\ProfilerExtension"];
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f->enter($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof = new \Twig\Profiler\Profile($this->getTemplateName(), "block", "title"));
 
-        yield "Objectif index";
+        yield "Objectifs";
         
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f->leave($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof);
 
@@ -102,7 +102,7 @@ class __TwigTemplate_5a627f91271d8f808be2ae36045314f7 extends Template
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f->enter($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof = new \Twig\Profiler\Profile($this->getTemplateName(), "block", "body"));
 
         // line 6
-        yield "    <h1>Objectif index</h1>
+        yield "    <h1>Objectifs</h1>
 
     <table class=\"table\">
         <thead>
@@ -224,10 +224,10 @@ class __TwigTemplate_5a627f91271d8f808be2ae36045314f7 extends Template
     {
         return new Source("{% extends \x27base.html.twig\x27 %}
 
-{% block title %}Objectif index{% endblock %}
+{% block title %}Objectifs{% endblock %}
 
 {% block body %}
-    <h1>Objectif index</h1>
+    <h1>Objectifs</h1>
 
     <table class=\"table\">
         <thead>

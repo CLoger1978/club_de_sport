@@ -119,8 +119,8 @@ class __TwigTemplate_550858045c64cf3df55005f6698f2c56 extends Template
         } else {
             // line 14
             yield "                    <p class=\"text-uppercase small opacity-75 mb-2\">Maison des Ligues</p>
-                    <h1 class=\"fw-bold mb-3\">Gestion du suivi sportif</h1>
-                    <p class=\"lead mb-4 opacity-75\">Un espace unique pour les sportifs, animateurs et administrateurs.</p>
+                    <h1 class=\"fw-bold mb-3\">M2L Natation</h1>
+                    <p class=\"lead mb-4 opacity-75\">Gestion du suivi sportif : Un espace unique pour les sportifs et animateurs de natation</p>
                 ";
         }
         // line 18
@@ -243,8 +243,8 @@ class __TwigTemplate_550858045c64cf3df55005f6698f2c56 extends Template
                     <p class=\"lead mb-4 opacity-75\">Suivez vos objectifs, vos compétences et votre progression en compétition.</p>
                 {% else %}
                     <p class=\"text-uppercase small opacity-75 mb-2\">Maison des Ligues</p>
-                    <h1 class=\"fw-bold mb-3\">Gestion du suivi sportif</h1>
-                    <p class=\"lead mb-4 opacity-75\">Un espace unique pour les sportifs, animateurs et administrateurs.</p>
+                    <h1 class=\"fw-bold mb-3\">M2L Natation</h1>
+                    <p class=\"lead mb-4 opacity-75\">Gestion du suivi sportif : Un espace unique pour les sportifs et animateurs de natation</p>
                 {% endif %}
             </div>
             <div class=\"col-lg-4 text-lg-end\">

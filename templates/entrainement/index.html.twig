@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Entraînements{% endblock %}
+
+{% block body %}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Entraînements</h1>
+        {% if is_granted('ROLE_ADMIN') or is_granted('ROLE_ENTRAINEUR') %}
+            <a class="btn btn-primary" href="{{ path('app_entrainement_new') }}">Ajouter un entraînement</a>
+        {% endif %}
+    </div>
+
+    {% for message in app.flashes('success') %}
+        <div class="alert alert-success">{{ message }}</div>
+    {% endfor %}
+
+    <div class="row g-3">
+        {% for entrainement in entrainements %}
+            <div class="col-12">
+                <article class="card m2l-card">
+                    <div class="card-body">
+                        <h2 class="h5">{{ entrainement.titre }}</h2>
+                        <p class="text-muted">{{ entrainement.dateHeure|date('d/m/Y à H:i') }}</p>
+                        <h3 class="h6">Nageurs</h3>
+                        <p>
+                            {% for nageur in entrainement.nageurs %}
+                                {{ nageur.prenom }} {{ nageur.nom }}{% if nageur.groupe %} ({{ nageur.groupe.nom }}){% else %} (sans équipe){% endif %}{{ not loop.last ? ', ' : '' }}
+                            {% else %}
+                                Aucun nageur.
+                            {% endfor %}
+                        </p>
+                        <h3 class="h6">Entraîneurs</h3>
+                        <p class="mb-0">
+                            {% for entraineur in entrainement.entraineurs %}
+                                {{ entraineur.prenom }} {{ entraineur.nom }}{{ not loop.last ? ', ' : '' }}
+                            {% else %}
+                                Aucun entraîneur.
+                            {% endfor %}
+                        </p>
+                    </div>
+                </article>
+            </div>
+        {% else %}
+            <div class="col-12"><p>Aucun entraînement n’a été programmé.</p></div>
+        {% endfor %}
+    </div>
+{% endblock %}

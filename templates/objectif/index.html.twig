@@ -1,9 +1,9 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Objectif index{% endblock %}
+{% block title %}Objectifs{% endblock %}
 
 {% block body %}
-    <h1>Objectif index</h1>
+    <h1>Objectifs</h1>
 
     <table class="table">
         <thead>
@@ -12,7 +12,7 @@
                 <th>Titre</th>
                 <th>Description</th>
                 <th>Statut</th>
-                <th>CommentaireAnimateur</th>
+                <th>Commentaire de l’entraîneur</th>
                 <th>actions</th>
             </tr>
         </thead>
@@ -23,7 +23,7 @@
                 <td>{{ objectif.titre }}</td>
                 <td>{{ objectif.description }}</td>
                 <td>{{ objectif.statut }}</td>
-                <td>{{ objectif.commentaireAnimateur }}</td>
+                <td>{{ objectif.commentaireEntraineur }}</td>
                 <td>
                     <a href="{{ path('app_objectif_show', {'id': objectif.id}) }}">show</a>
                     <a href="{{ path('app_objectif_edit', {'id': objectif.id}) }}">edit</a>

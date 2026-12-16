@@ -1,9 +1,9 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Modifier {{ user.prenom }} {{ user.nom }}{% endblock %}
+{% block title %}{{ user.id ? 'Modifier' : 'Ajouter' }} {{ user.prenom }} {{ user.nom }}{% endblock %}
 
 {% block body %}
-    <h1 class="mb-4">Modifier {{ user.prenom }} {{ user.nom }}</h1>
+    <h1 class="mb-4">{{ user.id ? 'Modifier' : 'Ajouter' }} un utilisateur{% if user.id %} : {{ user.prenom }} {{ user.nom }}{% endif %}</h1>
 
     {{ form_start(form) }}
         {{ form_widget(form) }}

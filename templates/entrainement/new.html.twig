@@ -1,0 +1,45 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Ajouter un entraînement{% endblock %}
+
+{% block body %}
+    <h1 class="mb-4">Ajouter un entraînement</h1>
+
+    {{ form_start(form) }}
+        {{ form_row(form.titre) }}
+        {{ form_row(form.dateHeure) }}
+        <div
+            data-training-group-filter="{{ form.groupeFiltre.vars.id }}"
+            data-training-swimmers="{{ form.nageurs.vars.id }}"
+        >
+            {{ form_row(form.groupeFiltre) }}
+            {{ form_row(form.nageurs) }}
+        </div>
+        {{ form_row(form.entraineurs) }}
+        <button class="btn btn-primary mt-3">Enregistrer</button>
+        <a class="btn btn-link mt-3" href="{{ path('app_entrainement_index') }}">Annuler</a>
+    {{ form_end(form) }}
+
+    <script>
+        const trainingFilters = document.querySelectorAll('[data-training-group-filter]');
+        trainingFilters.forEach((container) => {
+            const filter = document.getElementById(container.dataset.trainingGroupFilter);
+            const swimmers = document.getElementById(container.dataset.trainingSwimmers);
+
+            const updateSwimmers = () => {
+                Array.from(swimmers.options).forEach((option) => {
+                    const matches = filter.value === 'all'
+                        || (filter.value === 'none' && option.dataset.groupeId === 'none')
+                        || (filter.value.startsWith('group_') && option.dataset.groupeId === filter.value.slice(6));
+                    option.hidden = !matches;
+                    if (!matches) {
+                        option.selected = false;
+                    }
+                });
+            };
+
+            filter.addEventListener('change', updateSwimmers);
+            updateSwimmers();
+        });
+    </script>
+{% endblock %}

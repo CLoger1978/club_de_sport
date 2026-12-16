@@ -13,6 +13,7 @@ use Symfony\Component\Form\Extension\Core\Type\IntegerType;
 use Symfony\Component\Form\Extension\Core\Type\PasswordType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Component\Validator\Constraints\NotBlank;
 use Symfony\Component\Validator\Constraints\Range;
 
 class AdminUserType extends AbstractType
@@ -31,7 +32,7 @@ class AdminUserType extends AbstractType
                 'label' => 'Rôles',
                 'choices' => [
                     'Sportif' => 'ROLE_USER',
-                    'Animateur' => 'ROLE_ANIMATEUR',
+                    'Entraîneur' => 'ROLE_ENTRAINEUR',
                     'Responsable' => 'ROLE_RESPONSABLE',
                     'Administrateur' => 'ROLE_ADMIN',
                     'Super président' => 'ROLE_SUPER_PRESIDENT',
@@ -54,8 +55,9 @@ class AdminUserType extends AbstractType
             ->add('nouveauMotDePasse', PasswordType::class, [
                 'label' => 'Nouveau mot de passe',
                 'mapped' => false,
-                'required' => false,
-                'help' => 'Laisser vide pour conserver le mot de passe actuel.',
+                'required' => $options['is_new'],
+                'constraints' => $options['is_new'] ? [new NotBlank(message: 'Saisissez un mot de passe.')] : [],
+                'help' => $options['is_new'] ? null : 'Laisser vide pour conserver le mot de passe actuel.',
             ])
         ;
     }
@@ -64,6 +66,8 @@ class AdminUserType extends AbstractType
     {
         $resolver->setDefaults([
             'data_class' => User::class,
+            'is_new' => false,
         ]);
+        $resolver->setAllowedTypes('is_new', 'bool');
     }
 }

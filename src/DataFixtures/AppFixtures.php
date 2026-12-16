@@ -19,7 +19,7 @@ class AppFixtures extends Fixture
         $user->setNom('Dupont');
         $user->setPrenom('Jean');
         $user->setDateNaissance(new \DateTime('2000-01-01'));
-        $user->setRoles(['ROLE_USER' , 'ROLE_ANIMATEUR']);
+        $user->setRoles(['ROLE_USER' , 'ROLE_ENTRAINEUR']);
 
         $manager->persist($user);
         $manager->flush();
@@ -30,7 +30,7 @@ class AppFixtures extends Fixture
         $user->setNom('BLEURVACQ');
         $user->setPrenom('Anael');
         $user->setDateNaissance(new \DateTime('2007-05-03'));
-        $user->setRoles(['ROLE_USER' , 'ROLE_ADMIN' , 'ROLE_ANIMATEUR' , 'ROLE_RESPONSABLE' , 'ROLE_SUPER_PRESIDENT']);
+        $user->setRoles(['ROLE_USER' , 'ROLE_ADMIN' , 'ROLE_ENTRAINEUR' , 'ROLE_RESPONSABLE' , 'ROLE_SUPER_PRESIDENT']);
 
         $manager->persist($user);
         $manager->flush();
@@ -41,7 +41,7 @@ class AppFixtures extends Fixture
         $user->setNom('TEST');
         $user->setPrenom('Test');
         $user->setDateNaissance(new \DateTime('2000-01-01'));
-        $user->setRoles(['ROLE_USER' , 'ROLE_ANIMATEUR']);
+        $user->setRoles(['ROLE_USER' , 'ROLE_ENTRAINEUR']);
 
         $manager->persist($user);
         $manager->flush();

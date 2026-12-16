@@ -24,7 +24,7 @@ class Objectif
     private ?string $statut = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
-    private ?string $commentaireAnimateur = null;
+    private ?string $commentaireEntraineur = null;
 
     #[ORM\ManyToOne(inversedBy: 'objectifs')]
     #[ORM\JoinColumn(nullable: false)]
@@ -71,14 +71,14 @@ class Objectif
         return $this;
     }
 
-    public function getCommentaireAnimateur(): ?string
+    public function getCommentaireEntraineur(): ?string
     {
-        return $this->commentaireAnimateur;
+        return $this->commentaireEntraineur;
     }
 
-    public function setCommentaireAnimateur(?string $commentaireAnimateur): static
+    public function setCommentaireEntraineur(?string $commentaireEntraineur): static
     {
-        $this->commentaireAnimateur = $commentaireAnimateur;
+        $this->commentaireEntraineur = $commentaireEntraineur;
 
         return $this;
     }

@@ -13,7 +13,7 @@
                 {% else %}
                     <p class="text-uppercase small opacity-75 mb-2">Maison des Ligues</p>
                     <h1 class="fw-bold mb-3">M2L Natation</h1>
-                    <p class="lead mb-4 opacity-75">Gestion du suivi sportif : Un espace unique pour les sportifs et animateurs de natation</p>
+                    <p class="lead mb-4 opacity-75">Gestion du suivi sportif : Un espace unique pour les sportifs et entraîneurs de natation</p>
                 {% endif %}
             </div>
             <div class="col-lg-4 text-lg-end">
@@ -28,7 +28,7 @@
     </section>
 
     <div class="row g-4">
-        <div class="col-md-4">
+        <div class="col-md-3">
             <a class="card m2l-card h-100 text-decoration-none text-dark" href="{{ path('app_objectif_index') }}">
                 <div class="card-body p-4">
                     <h2 class="h5">Objectifs</h2>
@@ -36,7 +36,7 @@
                 </div>
             </a>
         </div>
-        <div class="col-md-4">
+        <div class="col-md-3">
             <a class="card m2l-card h-100 text-decoration-none text-dark" href="{{ path('app_performance') }}">
                 <div class="card-body p-4">
                     <h2 class="h5">Performances</h2>
@@ -44,7 +44,15 @@
                 </div>
             </a>
         </div>
-        <div class="col-md-4">
+        <div class="col-md-3">
+            <a class="card m2l-card h-100 text-decoration-none text-dark" href="{{ app.user ? path('app_entrainement_index') : path('app_login') }}">
+                <div class="card-body p-4">
+                    <h2 class="h5">Entraînements</h2>
+                    <p class="text-muted mb-0">Consulter le calendrier des entraînements.</p>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-3">
             <a class="card m2l-card h-100 text-decoration-none text-dark" href="{{ app.user ? path('app_profil') : path('app_login') }}">
                 <div class="card-body p-4">
                     <h2 class="h5">Profil utilisateur</h2>
