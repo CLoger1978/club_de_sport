@@ -20,7 +20,7 @@ class CompetitionParticipationType extends AbstractType
             ->add('sportif', EntityType::class, [
                 'class' => User::class,
                 'choice_label' => static fn (User $user): string => $user->getPrenom().' '.$user->getNom(),
-                'label' => 'Sportif',
+                'label' => 'Nageur',
             ])
             ->add('competition', EntityType::class, [
                 'class' => Competition::class,

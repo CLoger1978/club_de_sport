@@ -16,7 +16,7 @@
     {% endfor %}
 
     {% if groups is empty %}
-        <div class="alert alert-light text-muted">Aucun groupe. Créez-en un pour l’assigner aux sportifs.</div>
+        <div class="alert alert-light text-muted">Aucun groupe. Créez-en un pour l’assigner aux nageurs.</div>
     {% else %}
         <div class="row g-4">
             {% for groupe in groups %}
@@ -39,7 +39,7 @@
                                 {% endfor %}
                             </ul>
                             {% if (membersByGroup[groupe.id] ?? []) is empty %}
-                                <p class="text-muted mb-0">Aucun sportif dans ce groupe.</p>
+                                <p class="text-muted mb-0">Aucun nageur dans ce groupe.</p>
                             {% endif %}
                         </div>
                     </div>
@@ -50,7 +50,7 @@
 
     <div class="card m2l-card mt-4">
         <div class="card-header bg-white">
-            <h2 class="h5 mb-0">Sportifs sans groupe</h2>
+            <h2 class="h5 mb-0">Nageurs sans groupe</h2>
         </div>
         <div class="card-body">
             <ul class="list-group list-group-flush">
@@ -65,7 +65,7 @@
                 {% endfor %}
             </ul>
             {% if usersWithoutGroup is empty %}
-                <p class="text-muted mb-0">Tous les sportifs sont assignés à un groupe.</p>
+                <p class="text-muted mb-0">Tous les nageurs sont assignés à un groupe.</p>
             {% endif %}
         </div>
     </div>

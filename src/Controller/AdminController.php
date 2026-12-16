@@ -210,7 +210,7 @@ final class AdminController extends AbstractController
         $entityManager->remove($groupe);
         $entityManager->flush();
 
-        $this->addFlash('success', 'Le groupe a été supprimé. Les sportifs concernés ne sont plus assignés à un groupe.');
+        $this->addFlash('success', 'Le groupe a été supprimé. Les nageurs concernés ne sont plus assignés à un groupe.');
 
         return $this->redirectToRoute('app_admin_groups', [], Response::HTTP_SEE_OTHER);
     }

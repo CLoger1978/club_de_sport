@@ -31,7 +31,7 @@ class AdminUserType extends AbstractType
             ->add('roles', ChoiceType::class, [
                 'label' => 'Rôles',
                 'choices' => [
-                    'Sportif' => 'ROLE_USER',
+                    'Nageur' => 'ROLE_USER',
                     'Entraîneur' => 'ROLE_ENTRAINEUR',
                     'Responsable' => 'ROLE_RESPONSABLE',
                     'Administrateur' => 'ROLE_ADMIN',
@@ -41,7 +41,7 @@ class AdminUserType extends AbstractType
                 'expanded' => true,
             ])
             ->add('numero', IntegerType::class, [
-                'label' => 'Numéro du sportif',
+                'label' => 'Numéro du nageur',
                 'required' => false,
                 'constraints' => [new Range(min: 1)],
             ])

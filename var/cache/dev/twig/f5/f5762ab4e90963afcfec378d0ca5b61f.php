@@ -120,7 +120,7 @@ class __TwigTemplate_550858045c64cf3df55005f6698f2c56 extends Template
             // line 14
             yield "                    <p class=\"text-uppercase small opacity-75 mb-2\">Maison des Ligues</p>
                     <h1 class=\"fw-bold mb-3\">M2L Natation</h1>
-                    <p class=\"lead mb-4 opacity-75\">Gestion du suivi sportif : Un espace unique pour les sportifs et animateurs de natation</p>
+                    <p class=\"lead mb-4 opacity-75\">Gestion du suivi sportif : Un espace unique pour les sportifs et entraîneurs de natation</p>
                 ";
         }
         // line 18
@@ -151,7 +151,7 @@ class __TwigTemplate_550858045c64cf3df55005f6698f2c56 extends Template
     </section>
 
     <div class=\"row g-4\">
-        <div class=\"col-md-4\">
+        <div class=\"col-md-3\">
             <a class=\"card m2l-card h-100 text-decoration-none text-dark\" href=\"";
         // line 32
         yield (string) $this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_objectif_index");
@@ -162,7 +162,7 @@ class __TwigTemplate_550858045c64cf3df55005f6698f2c56 extends Template
                 </div>
             </a>
         </div>
-        <div class=\"col-md-4\">
+        <div class=\"col-md-3\">
             <a class=\"card m2l-card h-100 text-decoration-none text-dark\" href=\"";
         // line 40
         yield (string) $this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_performance");
@@ -173,10 +173,21 @@ class __TwigTemplate_550858045c64cf3df55005f6698f2c56 extends Template
                 </div>
             </a>
         </div>
-        <div class=\"col-md-4\">
+        <div class=\"col-md-3\">
             <a class=\"card m2l-card h-100 text-decoration-none text-dark\" href=\"";
         // line 48
-        yield (string) (((($tmp = CoreExtension::getAttribute($this->env, $this->source, (isset($context["app"]) || array_key_exists("app", $context) ? $context["app"] : (function () { throw new RuntimeError('Variable "app" does not exist.', 48, $this->source); })()), "user", [], "any", false, false, false, 48)) && $tmp instanceof Markup ? (string) $tmp : $tmp)) ? ($this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_profil")) : ($this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_login")));
+        yield (string) (((($tmp = CoreExtension::getAttribute($this->env, $this->source, (isset($context["app"]) || array_key_exists("app", $context) ? $context["app"] : (function () { throw new RuntimeError('Variable "app" does not exist.', 48, $this->source); })()), "user", [], "any", false, false, false, 48)) && $tmp instanceof Markup ? (string) $tmp : $tmp)) ? ($this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_entrainement_index")) : ($this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_login")));
+        yield "\">
+                <div class=\"card-body p-4\">
+                    <h2 class=\"h5\">Entraînements</h2>
+                    <p class=\"text-muted mb-0\">Consulter le calendrier des entraînements.</p>
+                </div>
+            </a>
+        </div>
+        <div class=\"col-md-3\">
+            <a class=\"card m2l-card h-100 text-decoration-none text-dark\" href=\"";
+        // line 56
+        yield (string) (((($tmp = CoreExtension::getAttribute($this->env, $this->source, (isset($context["app"]) || array_key_exists("app", $context) ? $context["app"] : (function () { throw new RuntimeError('Variable "app" does not exist.', 56, $this->source); })()), "user", [], "any", false, false, false, 56)) && $tmp instanceof Markup ? (string) $tmp : $tmp)) ? ($this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_profil")) : ($this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_login")));
         yield "\">
                 <div class=\"card-body p-4\">
                     <h2 class=\"h5\">Profil utilisateur</h2>
@@ -224,7 +235,7 @@ class __TwigTemplate_550858045c64cf3df55005f6698f2c56 extends Template
      */
     public function getDebugInfo(): array
     {
-        return array (  179 => 48,  168 => 40,  157 => 32,  149 => 26,  143 => 24,  138 => 22,  133 => 21,  131 => 20,  127 => 18,  121 => 14,  115 => 11,  112 => 10,  110 => 9,  105 => 6,  92 => 5,  69 => 3,  46 => 1,);
+        return array (  190 => 56,  179 => 48,  168 => 40,  157 => 32,  149 => 26,  143 => 24,  138 => 22,  133 => 21,  131 => 20,  127 => 18,  121 => 14,  115 => 11,  112 => 10,  110 => 9,  105 => 6,  92 => 5,  69 => 3,  46 => 1,);
     }
 
     public function getSourceContext(): Source
@@ -244,7 +255,7 @@ class __TwigTemplate_550858045c64cf3df55005f6698f2c56 extends Template
                 {% else %}
                     <p class=\"text-uppercase small opacity-75 mb-2\">Maison des Ligues</p>
                     <h1 class=\"fw-bold mb-3\">M2L Natation</h1>
-                    <p class=\"lead mb-4 opacity-75\">Gestion du suivi sportif : Un espace unique pour les sportifs et animateurs de natation</p>
+                    <p class=\"lead mb-4 opacity-75\">Gestion du suivi sportif : Un espace unique pour les sportifs et entraîneurs de natation</p>
                 {% endif %}
             </div>
             <div class=\"col-lg-4 text-lg-end\">
@@ -259,7 +270,7 @@ class __TwigTemplate_550858045c64cf3df55005f6698f2c56 extends Template
     </section>
 
     <div class=\"row g-4\">
-        <div class=\"col-md-4\">
+        <div class=\"col-md-3\">
             <a class=\"card m2l-card h-100 text-decoration-none text-dark\" href=\"{{ path(\x27app_objectif_index\x27) }}\">
                 <div class=\"card-body p-4\">
                     <h2 class=\"h5\">Objectifs</h2>
@@ -267,7 +278,7 @@ class __TwigTemplate_550858045c64cf3df55005f6698f2c56 extends Template
                 </div>
             </a>
         </div>
-        <div class=\"col-md-4\">
+        <div class=\"col-md-3\">
             <a class=\"card m2l-card h-100 text-decoration-none text-dark\" href=\"{{ path(\x27app_performance\x27) }}\">
                 <div class=\"card-body p-4\">
                     <h2 class=\"h5\">Performances</h2>
@@ -275,7 +286,15 @@ class __TwigTemplate_550858045c64cf3df55005f6698f2c56 extends Template
                 </div>
             </a>
         </div>
-        <div class=\"col-md-4\">
+        <div class=\"col-md-3\">
+            <a class=\"card m2l-card h-100 text-decoration-none text-dark\" href=\"{{ app.user ? path(\x27app_entrainement_index\x27) : path(\x27app_login\x27) }}\">
+                <div class=\"card-body p-4\">
+                    <h2 class=\"h5\">Entraînements</h2>
+                    <p class=\"text-muted mb-0\">Consulter le calendrier des entraînements.</p>
+                </div>
+            </a>
+        </div>
+        <div class=\"col-md-3\">
             <a class=\"card m2l-card h-100 text-decoration-none text-dark\" href=\"{{ app.user ? path(\x27app_profil\x27) : path(\x27app_login\x27) }}\">
                 <div class=\"card-body p-4\">
                     <h2 class=\"h5\">Profil utilisateur</h2>

@@ -3,7 +3,7 @@
 {% block title %}Importer des données{% endblock %}
 
 {% block body %}
-    <h1 class="mb-4">Importer des sportifs ou des compétitions</h1>
+    <h1 class="mb-4">Importer des nageurs ou des compétitions</h1>
 
     {% for message in app.flashes('success') %}
         <div class="alert alert-success">{{ message }}</div>
@@ -15,7 +15,7 @@
     {% for credentials in app.flashes('temporary_credentials') %}
         <div class="alert alert-warning">
             <h2 class="h5">Mots de passe temporaires — à conserver maintenant</h2>
-            <p>Ces mots de passe ne seront affichés qu’une seule fois. Transmettez-les aux sportifs de façon sécurisée.</p>
+            <p>Ces mots de passe ne seront affichés qu’une seule fois. Transmettez-les aux nageurs de façon sécurisée.</p>
             <div class="table-responsive">
                 <table class="table table-sm mb-0">
                     <thead><tr><th>E-mail</th><th>Mot de passe temporaire</th></tr></thead>
@@ -40,9 +40,9 @@
     </div>
 
     <section class="mb-4">
-        <h2 class="h5">Format JSON — sportifs</h2>
+        <h2 class="h5">Format JSON — nageurs</h2>
         <pre class="p-3 rounded bg-body-secondary"><code>{
-  "sportifs": [
+  "nageurs": [
     {
       "email": "lea@example.fr",
       "prenom": "Léa",
@@ -56,17 +56,17 @@
     </section>
 
     <section class="mb-4">
-        <h2 class="h5">Format XML — sportifs</h2>
-        <pre class="p-3 rounded bg-body-secondary"><code>&lt;sportifs&gt;
-  &lt;sportif&gt;
+        <h2 class="h5">Format XML — nageurs</h2>
+        <pre class="p-3 rounded bg-body-secondary"><code>&lt;nageurs&gt;
+  &lt;nageur&gt;
     &lt;email&gt;lea@example.fr&lt;/email&gt;
     &lt;prenom&gt;Léa&lt;/prenom&gt;
     &lt;nom&gt;Martin&lt;/nom&gt;
     &lt;dateNaissance&gt;2007-05-03&lt;/dateNaissance&gt;
     &lt;numero&gt;12&lt;/numero&gt;
     &lt;groupe&gt;Avenirs&lt;/groupe&gt;
-  &lt;/sportif&gt;
-&lt;/sportifs&gt;</code></pre>
+&lt;/nageur&gt;
+&lt;/nageurs&gt;</code></pre>
     </section>
 
     <section class="mb-4">
@@ -94,8 +94,8 @@
 
     <ul>
         <li>Les dates de naissance utilisent le format <code>AAAA-MM-JJ</code>. La date d’une compétition accepte aussi l’heure, par exemple <code>AAAA-MM-JJTHH:MM:SS</code>.</li>
-        <li>Une équipe indiquée pour un sportif doit déjà exister. Laissez le champ absent ou vide pour ne pas assigner d’équipe.</li>
-        <li>Les sportifs existants sont mis à jour par adresse e-mail; leur mot de passe et leurs rôles sont conservés. Les nouveaux reçoivent un mot de passe temporaire.</li>
+        <li>Une équipe indiquée pour un nageur doit déjà exister. Laissez le champ absent ou vide pour ne pas assigner d’équipe.</li>
+        <li>Les nageurs existants sont mis à jour par adresse e-mail; leur mot de passe et leurs rôles sont conservés. Les nouveaux reçoivent un mot de passe temporaire.</li>
         <li>Une compétition existante est reconnue par son nom, sa date et son lieu. Le sport importé est toujours défini comme natation.</li>
         <li>Un fichier invalide est refusé sans importer ses lignes. Taille maximale : 2 Mo.</li>
     </ul>

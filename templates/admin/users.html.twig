@@ -7,7 +7,7 @@
         <h1>Gestion des utilisateurs</h1>
         <div>
             <a class="btn btn-primary" href="{{ path('app_admin_user_new') }}">Ajouter un utilisateur</a>
-            <a class="btn btn-outline-primary" href="{{ path('app_admin_import') }}">Importer des sportifs</a>
+            <a class="btn btn-outline-primary" href="{{ path('app_admin_import') }}">Importer des nageurs</a>
         </div>
     </div>
 
@@ -27,7 +27,16 @@
                     <td>{{ user.email }}</td>
                     <td>{{ user.numero ?? '—' }}</td>
                     <td>{{ user.groupe ? user.groupe.nom : '—' }}</td>
-                    <td>{{ user.roles|join(', ') }}</td>
+                    <td>
+                        {% set roleLabels = {
+                            'ROLE_USER': 'Nageur',
+                            'ROLE_ENTRAINEUR': 'Entraîneur',
+                            'ROLE_RESPONSABLE': 'Responsable',
+                            'ROLE_ADMIN': 'Administrateur',
+                            'ROLE_SUPER_PRESIDENT': 'Super président'
+                        } %}
+                        {{ user.roles|map(role => roleLabels[role] ?? role)|join(', ') }}
+                    </td>
                     <td><a class="btn btn-sm btn-outline-primary" href="{{ path('app_admin_user_edit', {id: user.id}) }}">Modifier</a></td>
                 </tr>
             {% else %}

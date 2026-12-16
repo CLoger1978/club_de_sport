@@ -1,10 +1,10 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Performances des sportifs{% endblock %}
+{% block title %}Performances des nageurs{% endblock %}
 
 {% block body %}
     <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1>Performances des sportifs</h1>
+        <h1>Performances des nageurs</h1>
         <a class="btn btn-primary" href="{{ path('app_performance_participation_new') }}">Ajouter une competition</a>
     </div>
 
@@ -12,7 +12,7 @@
         <table class="table table-striped align-middle">
             <thead>
                 <tr>
-                    <th>Sportif</th>
+                    <th>Nageur</th>
                     <th>Numéro</th>
                     <th>Groupe</th>
                     <th>Indice</th>
@@ -35,7 +35,7 @@
                     <td><a class="btn btn-sm btn-outline-primary" href="{{ path('app_performance_show', {'id': row.sportif.id}) }}">Voir</a></td>
                 </tr>
             {% else %}
-                <tr><td colspan="8">Aucun sportif trouve.</td></tr>
+                <tr><td colspan="8">Aucun nageur trouvé.</td></tr>
             {% endfor %}
             </tbody>
         </table>

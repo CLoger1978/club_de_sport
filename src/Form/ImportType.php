@@ -17,7 +17,7 @@ class ImportType extends AbstractType
             ->add('type', ChoiceType::class, [
                 'label' => 'Type de données',
                 'choices' => [
-                    'Sportifs' => 'sportifs',
+                    'Nageurs' => 'nageurs',
                     'Compétitions' => 'competitions',
                 ],
             ])

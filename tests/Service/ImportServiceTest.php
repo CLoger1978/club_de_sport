@@ -50,15 +50,15 @@ final class ImportServiceTest extends TestCase
             $hasher,
         );
 
-        $result = $service->import($this->uploadedFile('sportifs.json', json_encode([
-            'sportifs' => [[
+        $result = $service->import($this->uploadedFile('nageurs.json', json_encode([
+            'nageurs' => [[
                 'email' => 'lea@example.fr',
                 'prenom' => 'Léa',
                 'nom' => 'Martin',
                 'dateNaissance' => '2007-05-03',
                 'numero' => 12,
             ]],
-        ], JSON_THROW_ON_ERROR)), 'sportifs');
+        ], JSON_THROW_ON_ERROR)), 'nageurs');
 
         self::assertSame(1, $result['created']);
         self::assertSame(0, $result['updated']);

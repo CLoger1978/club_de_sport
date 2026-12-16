@@ -28,9 +28,10 @@ final class ImportService
      */
     public function import(UploadedFile $file, string $type): array
     {
-        if (!in_array($type, ['sportifs', 'competitions'], true)) {
+        if (!in_array($type, ['nageurs', 'sportifs', 'competitions'], true)) {
             throw new \InvalidArgumentException('Le type de données sélectionné est invalide.');
         }
+        $type = $type === 'sportifs' ? 'nageurs' : $type;
 
         if ($file->getSize() > 2 * 1024 * 1024) {
             throw new \InvalidArgumentException('Le fichier dépasse la taille maximale de 2 Mo.');
@@ -54,7 +55,7 @@ final class ImportService
             throw new \InvalidArgumentException('Le fichier ne contient aucun élément à importer.');
         }
 
-        $records = $type === 'sportifs'
+        $records = $type === 'nageurs'
             ? $this->prepareAthletes($rows)
             : $this->prepareCompetitions($rows);
 
@@ -64,7 +65,7 @@ final class ImportService
             $credentials = [];
 
             foreach ($records as $record) {
-                if ($type === 'sportifs') {
+                if ($type === 'nageurs') {
                     /** @var User|null $user */
                     $user = $record['existing'];
                     if ($user === null) {
@@ -125,7 +126,9 @@ final class ImportService
 
         $rows = is_array($data) && array_is_list($data)
             ? $data
-            : (is_array($data) ? ($data[$type] ?? null) : null);
+            : (is_array($data)
+                ? ($data[$type] ?? ($type === 'nageurs' ? ($data['sportifs'] ?? null) : null))
+                : null);
 
         if (!is_array($rows) || !array_is_list($rows)) {
             throw new \InvalidArgumentException(sprintf('Le JSON doit contenir une liste "%s".', $type));
@@ -149,14 +152,21 @@ final class ImportService
             throw new \InvalidArgumentException('Les déclarations DOCTYPE ne sont pas autorisées dans les fichiers XML.');
         }
 
-        $rootName = $type;
-        $itemName = $type === 'sportifs' ? 'sportif' : 'competition';
         $previousErrorSetting = libxml_use_internal_errors(true);
 
         try {
             $xml = simplexml_load_string($content, \SimpleXMLElement::class, LIBXML_NONET | LIBXML_NOBLANKS);
-            if ($xml === false || $xml->getName() !== $rootName) {
-                throw new \InvalidArgumentException(sprintf('Le XML doit avoir une racine <%s> valide.', $rootName));
+            $rootName = $xml === false ? '' : $xml->getName();
+            $itemName = $type === 'nageurs'
+                ? match ($rootName) {
+                    'nageurs' => 'nageur',
+                    'sportifs' => 'sportif',
+                    default => null,
+                }
+                : ($rootName === 'competitions' ? 'competition' : null);
+            if ($xml === false || $itemName === null) {
+                $expectedRoots = $type === 'nageurs' ? '<nageurs> (ou l’ancien format pour compatibilité)' : '<competitions>';
+                throw new \InvalidArgumentException(sprintf('Le XML doit avoir une racine %s valide.', $expectedRoots));
             }
 
             $rows = [];
