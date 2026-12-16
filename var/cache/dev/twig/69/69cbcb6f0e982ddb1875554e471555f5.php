@@ -78,7 +78,7 @@ class __TwigTemplate_3d8609cab2c2614118b64513c11e1bbc extends Template
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f = $this->extensions["Symfony\\Bridge\\Twig\\Extension\\ProfilerExtension"];
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f->enter($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof = new \Twig\Profiler\Profile($this->getTemplateName(), "block", "title"));
 
-        yield "Connexion - M2L Sport";
+        yield "Connexion - M2L Natation";
         
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f->leave($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof);
 
@@ -108,7 +108,7 @@ class __TwigTemplate_3d8609cab2c2614118b64513c11e1bbc extends Template
                 <div class=\"card m2l-card\">
                     <div class=\"card-body p-4 p-md-5\">
                         <h1 class=\"h3 mb-1\">Connexion</h1>
-                        <p class=\"text-muted mb-4\">Accédez à votre espace M2L Sport.</p>
+                        <p class=\"text-muted mb-4\">Accédez à votre espace M2L Natation.</p>
 
                         ";
         // line 14
@@ -194,7 +194,7 @@ class __TwigTemplate_3d8609cab2c2614118b64513c11e1bbc extends Template
     {
         return new Source("{% extends \x27base.html.twig\x27 %}
 
-{% block title %}Connexion - M2L Sport{% endblock %}
+{% block title %}Connexion - M2L Natation{% endblock %}
 
 {% block body %}
     <div class=\"login-page\">
@@ -203,7 +203,7 @@ class __TwigTemplate_3d8609cab2c2614118b64513c11e1bbc extends Template
                 <div class=\"card m2l-card\">
                     <div class=\"card-body p-4 p-md-5\">
                         <h1 class=\"h3 mb-1\">Connexion</h1>
-                        <p class=\"text-muted mb-4\">Accédez à votre espace M2L Sport.</p>
+                        <p class=\"text-muted mb-4\">Accédez à votre espace M2L Natation.</p>
 
                         {% if error %}
                             <div class=\"alert alert-danger\">{{ error.messageKey|trans(error.messageData, \x27security\x27) }}</div>

@@ -1,3 +1,9 @@
 0d71e4,127.0.0.1,GET,http://127.0.0.1:8000/,1797430950,,200,request
 c6ac07,127.0.0.1,GET,http://127.0.0.1:8000/admin/groupes,1797430953,,200,request
 bacf7b,127.0.0.1,GET,http://127.0.0.1:8000/admin/groupes,1797431066,,200,request
+b7d72d,127.0.0.1,GET,http://127.0.0.1:8000/admin/groupes,1797431258,,200,request
+17118f,127.0.0.1,GET,http://127.0.0.1:8000/admin/groupes,1797431261,,200,request
+593e5d,127.0.0.1,GET,http://127.0.0.1:8000/,1797431269,,200,request
+d14ccf,127.0.0.1,GET,http://127.0.0.1:8000/logout,1797431273,,302,request
+412bbd,127.0.0.1,GET,http://127.0.0.1:8000/,1797431273,,200,request
+8c0c6a,127.0.0.1,GET,http://127.0.0.1:8000/login,1797431274,,200,request

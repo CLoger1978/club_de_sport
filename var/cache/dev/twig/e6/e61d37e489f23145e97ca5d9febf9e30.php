@@ -102,7 +102,7 @@ class __TwigTemplate_84dc35e3a0fbdd83aedc7a5be10223c8 extends Template
                 <a class=\"navbar-brand fw-bold\" href=\"";
         // line 32
         yield (string) $this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_main");
-        yield "\">M2L Sport</a>
+        yield "\">M2L Natation</a>
                 <button class=\"navbar-toggler\" type=\"button\" data-bs-toggle=\"collapse\" data-bs-target=\"#navbarNav\">
                     <span class=\"navbar-toggler-icon\"></span>
                 </button>
@@ -403,7 +403,7 @@ class __TwigTemplate_84dc35e3a0fbdd83aedc7a5be10223c8 extends Template
     <body>
         <nav class=\"navbar navbar-expand-lg navbar-dark m2l-navbar mb-4\">
             <div class=\"container\">
-                <a class=\"navbar-brand fw-bold\" href=\"{{ path(\x27app_main\x27) }}\">M2L Sport</a>
+                <a class=\"navbar-brand fw-bold\" href=\"{{ path(\x27app_main\x27) }}\">M2L Natation</a>
                 <button class=\"navbar-toggler\" type=\"button\" data-bs-toggle=\"collapse\" data-bs-target=\"#navbarNav\">
                     <span class=\"navbar-toggler-icon\"></span>
                 </button>
