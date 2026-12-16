@@ -111,7 +111,7 @@ class __TwigTemplate_5a627f91271d8f808be2ae36045314f7 extends Template
                 <th>Titre</th>
                 <th>Description</th>
                 <th>Statut</th>
-                <th>CommentaireAnimateur</th>
+                <th>Commentaire de l’entraîneur</th>
                 <th>actions</th>
             </tr>
         </thead>
@@ -142,7 +142,7 @@ class __TwigTemplate_5a627f91271d8f808be2ae36045314f7 extends Template
             yield "</td>
                 <td>";
             // line 26
-            yield (string) $this->escaper->escape(CoreExtension::getAttribute($this->env, $this->source, $context["objectif"], "commentaireAnimateur", [], "any", false, false, false, 26), "html", null, true);
+            yield (string) $this->escaper->escape(CoreExtension::getAttribute($this->env, $this->source, $context["objectif"], "commentaireEntraineur", [], "any", false, false, false, 26), "html", null, true);
             yield "</td>
                 <td>
                     <a href=\"";
@@ -236,7 +236,7 @@ class __TwigTemplate_5a627f91271d8f808be2ae36045314f7 extends Template
                 <th>Titre</th>
                 <th>Description</th>
                 <th>Statut</th>
-                <th>CommentaireAnimateur</th>
+                <th>Commentaire de l’entraîneur</th>
                 <th>actions</th>
             </tr>
         </thead>
@@ -247,7 +247,7 @@ class __TwigTemplate_5a627f91271d8f808be2ae36045314f7 extends Template
                 <td>{{ objectif.titre }}</td>
                 <td>{{ objectif.description }}</td>
                 <td>{{ objectif.statut }}</td>
-                <td>{{ objectif.commentaireAnimateur }}</td>
+                <td>{{ objectif.commentaireEntraineur }}</td>
                 <td>
                     <a href=\"{{ path(\x27app_objectif_show\x27, {\x27id\x27: objectif.id}) }}\">show</a>
                     <a href=\"{{ path(\x27app_objectif_edit\x27, {\x27id\x27: objectif.id}) }}\">edit</a>

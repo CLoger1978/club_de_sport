@@ -120,7 +120,7 @@ class __TwigTemplate_550858045c64cf3df55005f6698f2c56 extends Template
             // line 14
             yield "                    <p class=\"text-uppercase small opacity-75 mb-2\">Maison des Ligues</p>
                     <h1 class=\"fw-bold mb-3\">M2L Natation</h1>
-                    <p class=\"lead mb-4 opacity-75\">Gestion du suivi sportif : Un espace unique pour les sportifs et entraîneurs de natation</p>
+                    <p class=\"lead mb-4 opacity-75\">Gestion du suivi de natation : Un espace unique pour les nageurs et entraîneurs.</p>
                 ";
         }
         // line 18
@@ -158,7 +158,7 @@ class __TwigTemplate_550858045c64cf3df55005f6698f2c56 extends Template
         yield "\">
                 <div class=\"card-body p-4\">
                     <h2 class=\"h5\">Objectifs</h2>
-                    <p class=\"text-muted mb-0\">Consulter et gérer les objectifs sportifs.</p>
+                    <p class=\"text-muted mb-0\">Consulter et gérer les objectifs de natation.</p>
                 </div>
             </a>
         </div>
@@ -255,7 +255,7 @@ class __TwigTemplate_550858045c64cf3df55005f6698f2c56 extends Template
                 {% else %}
                     <p class=\"text-uppercase small opacity-75 mb-2\">Maison des Ligues</p>
                     <h1 class=\"fw-bold mb-3\">M2L Natation</h1>
-                    <p class=\"lead mb-4 opacity-75\">Gestion du suivi sportif : Un espace unique pour les sportifs et entraîneurs de natation</p>
+                    <p class=\"lead mb-4 opacity-75\">Gestion du suivi de natation : Un espace unique pour les nageurs et entraîneurs.</p>
                 {% endif %}
             </div>
             <div class=\"col-lg-4 text-lg-end\">
@@ -274,7 +274,7 @@ class __TwigTemplate_550858045c64cf3df55005f6698f2c56 extends Template
             <a class=\"card m2l-card h-100 text-decoration-none text-dark\" href=\"{{ path(\x27app_objectif_index\x27) }}\">
                 <div class=\"card-body p-4\">
                     <h2 class=\"h5\">Objectifs</h2>
-                    <p class=\"text-muted mb-0\">Consulter et gérer les objectifs sportifs.</p>
+                    <p class=\"text-muted mb-0\">Consulter et gérer les objectifs de natation.</p>
                 </div>
             </a>
         </div>
