@@ -51,6 +51,13 @@ html[data-theme="dark"] body.bg-light {
     box-shadow: 0 12px 32px rgba(19, 35, 63, .08);
 }
 
+.m2l-group-member {
+    border: 1px solid rgba(19, 35, 63, .1) !important;
+    border-radius: .75rem !important;
+    background-color: var(--m2l-surface);
+    color: var(--m2l-text);
+}
+
 html[data-theme="dark"] .card-header.bg-white {
     background-color: var(--m2l-card) !important;
     color: var(--m2l-text);
@@ -59,6 +66,11 @@ html[data-theme="dark"] .card-header.bg-white {
 html[data-theme="dark"] .card {
     background-color: var(--m2l-card);
     color: var(--m2l-text);
+}
+
+html[data-theme="dark"] .m2l-group-member {
+    border-color: #3b5678 !important;
+    background-color: #263d5e;
 }
 
 html[data-theme="dark"] .text-dark {

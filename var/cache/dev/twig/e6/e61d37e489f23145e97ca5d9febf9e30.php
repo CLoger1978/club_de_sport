@@ -151,8 +151,8 @@ class __TwigTemplate_84dc35e3a0fbdd83aedc7a5be10223c8 extends Template
                             <li class=\"nav-item\">
                                 <a class=\"nav-link\" href=\"";
             // line 57
-            yield (string) $this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_admin_teams");
-            yield "\">Équipes</a>
+            yield (string) $this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_admin_groups");
+            yield "\">Groupes</a>
                             </li>
                         ";
         }
@@ -428,7 +428,7 @@ class __TwigTemplate_84dc35e3a0fbdd83aedc7a5be10223c8 extends Template
                                 <a class=\"nav-link\" href=\"{{ path(\x27app_admin_users\x27) }}\">Utilisateurs</a>
                             </li>
                             <li class=\"nav-item\">
-                                <a class=\"nav-link\" href=\"{{ path(\x27app_admin_teams\x27) }}\">Équipes</a>
+                                <a class=\"nav-link\" href=\"{{ path(\x27app_admin_groups\x27) }}\">Groupes</a>
                             </li>
                         {% endif %}
                     </ul>
